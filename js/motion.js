@@ -1,6 +1,18 @@
-// Drifting leaves, leaf bursts, card tilt, magnetic buttons, reading progress.
+// Hiding header, drifting leaves, leaf bursts, card tilt, magnetic buttons, reading progress.
 (function () {
   const post = document.querySelector(".post-body");
+
+  // Header: slides away on the way down, comes back on the way up
+  const header = document.querySelector(".site-header");
+  let lastY = scrollY;
+  addEventListener("scroll", () => {
+    // Clamped, so the rubber-band bounce on Apple devices does not count
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    if (y < 100) header.classList.remove("is-hidden");
+    else if (Math.abs(y - lastY) < 6) return; // ignore jitter
+    else header.classList.toggle("is-hidden", y > lastY);
+    lastY = y;
+  }, { passive: true });
 
   // Reading progress is information, not decoration: keep it with reduced motion
   if (post) {
@@ -69,8 +81,8 @@
       ctx.canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     });
-    // Fewer leaves on small screens and next to long text
-    const count = post ? 6 : Math.min(26, Math.round(W / 55));
+    // Fewer leaves on small screens, none behind the text of a post
+    const count = post ? 0 : Math.min(26, Math.round(W / 55));
     drift = Array.from({ length: count }, () => newLeaf(rand(0, H)));
   }
 

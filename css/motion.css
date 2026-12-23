@@ -2,22 +2,13 @@
    style.css switches animations off for prefers-reduced-motion. */
 
 /* ---------- Page transitions ---------- */
+/* Plain cross-fade: opacity only, so it stays smooth in every browser.
+   Browsers without cross-document view transitions just navigate normally. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
-.nav { view-transition-name: site-nav; }
-.nav-links a[aria-current] { view-transition-name: nav-pill; }
-.post-head h1 { view-transition-name: post-title; }
-
-/* js/transition.js grows a circle on the new page; the old one sinks away */
-::view-transition-new(root) { animation: none; }
-::view-transition-old(root) { animation: sink 0.8s cubic-bezier(0.65, 0, 0.2, 1) both; }
-@keyframes sink { to { transform: scale(0.94); filter: brightness(1.9) saturate(1.5); } }
-::view-transition-group(nav-pill),
-::view-transition-group(post-title) {
-  animation-duration: 0.65s;
-  animation-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
-}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.35s; }
 
 /* ---------- Leaves ---------- */
 .leaves-back, .leaves-front {
