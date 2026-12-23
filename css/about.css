@@ -1,0 +1,60 @@
+/* About: a statement, then the work as layers of a forest. */
+.intro { padding-top: 130px; padding-bottom: 120px; }
+.statement {
+  max-width: 880px;
+  font-size: clamp(36px, 5.4vw, 72px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.intro-notes {
+  max-width: 620px;
+  margin-top: 40px;
+  font-size: clamp(18px, 1.7vw, 20px);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.intro-notes p + p { margin-top: 1em; }
+
+/* Each layer sticks while the next one slides over it */
+.layer {
+  position: sticky;
+  top: 0;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  padding: 110px 0;
+  border-radius: 40px 40px 0 0;
+  overflow: hidden;
+}
+.layer + .layer { margin-top: -40px; } /* previous color shows in the rounded corners */
+.layer .container { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; position: relative; }
+.layer h2 { font-size: clamp(52px, 8vw, 100px); font-weight: 700; line-height: 0.95; letter-spacing: -0.055em; }
+.layer p { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.5; max-width: 500px; }
+.layer ul { list-style: none; margin-top: 28px; }
+.layer li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  font-size: 19px;
+  font-weight: 600;
+  transition: padding 0.35s var(--ease);
+}
+.layer li a::after { content: "\2192"; }
+.layer li a:hover { padding-left: 14px; }
+.layer :focus-visible { outline-color: currentColor; }
+.layer > svg { position: absolute; width: 440px; height: 620px; left: 26%; bottom: -200px; opacity: 0.16; transform: rotate(var(--tilt, 14deg)); pointer-events: none; }
+.layer--canopy { background: #c9dc84; color: #1c2a10; }
+.layer--understory { background: #2e6b3f; color: #f1f0e0; --tilt: -16deg; }
+.layer--roots { background: #081009; color: #e6ead6; --tilt: 184deg; }
+
+@media (max-width: 800px) {
+  .intro { padding-top: 90px; padding-bottom: 80px; }
+  .layer { min-height: 0; padding: 64px 0 88px; }
+  .layer .container { grid-template-columns: 1fr; gap: 24px; }
+}
+/* Without room for a whole layer, sticking would hide its text */
+@media (max-width: 800px), (max-height: 640px) { .layer { position: relative; } }

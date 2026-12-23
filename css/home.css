@@ -1,0 +1,75 @@
+/* Home hero: a dark panel with a plant whose leaves are the blog topics. */
+.habitat {
+  position: relative;
+  min-height: min(1000px, 100vh);
+  margin: -72px 0 90px; /* slides up behind the floating nav */
+  /* full width; on very wide screens the content stops growing at 1560px */
+  padding: 110px max(5vw, (100% - 1560px) / 2) 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  overflow: hidden;
+  background:
+    linear-gradient(transparent 70%, var(--bg)), /* fades the glow into the page */
+    radial-gradient(50% 62% at 74% 52%, #28603a 0%, transparent 100%);
+}
+.habitat :focus-visible { outline-color: var(--lime); }
+
+.habitat .display { font-size: clamp(46px, 6.4vw, 100px); line-height: 0.98; color: inherit; }
+.habitat .display em { background: none; color: var(--lime); text-wrap: balance; }
+.habitat .display em.rise { animation: rise 0.9s var(--ease) calc(var(--i) * 90ms) both; }
+.habitat .lead { margin: 28px 0 0; max-width: 430px; color: #c3cdb5; }
+.habitat .btn { margin-top: 36px; }
+
+.latest { display: block; width: fit-content; margin-top: 56px; color: #c3cdb5; font-size: 15px; }
+.latest strong { display: block; margin-top: 2px; font-size: 18px; font-weight: 600; color: #f1f0e0; }
+.latest:hover strong { color: var(--lime); }
+
+/* ---------- Plant ---------- */
+.plant { display: block; width: 100%; max-width: 680px; max-height: 720px; margin: 0 auto; overflow: visible; }
+.plant a { cursor: pointer; }
+.plant path { fill: none; stroke-linecap: round; }
+.plant .stem, .plant .pulse { pointer-events: none; }
+.plant .stem {
+  stroke: #4f8a4c;
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: grow 1.8s var(--ease) calc(var(--n) * 0.12s) both;
+  transition: stroke 0.3s, stroke-width 0.3s;
+}
+@keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.plant .pulse {
+  stroke: #eaffa8;
+  stroke-width: 5;
+  stroke-dasharray: 0.025 2;
+  opacity: 0;
+  animation: pulse 3.6s cubic-bezier(0.4, 0, 0.7, 1) calc(2s + var(--n) * 0.55s) infinite;
+}
+@keyframes pulse {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  8%, 60% { opacity: 1; }
+  70%, 100% { stroke-dashoffset: -0.97; opacity: 0; }
+}
+
+.plant .unfurl { animation: unfurl 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) calc(1s + var(--n) * 0.12s) both; }
+@keyframes unfurl { from { transform: scale(0) rotate(-50deg); } }
+.plant .sway { animation: sway 5s ease-in-out calc(var(--n) * -0.9s) infinite alternate; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.plant .blade { fill: var(--c); transition: fill 0.3s; }
+.plant .rib { stroke: #0f1c12; stroke-width: 2; opacity: 0.45; }
+.plant .hit { fill: transparent; }
+.plant text { fill: #e3e8d3; font-size: 23px; font-weight: 600; letter-spacing: -0.02em; text-anchor: middle; transition: fill 0.3s; }
+.plant .count { fill: #f0b968; font-size: 18px; }
+
+.plant a:hover .stem, .plant a:focus-visible .stem { stroke: var(--lime); stroke-width: 5; }
+.plant a:hover .blade, .plant a:focus-visible .blade { fill: #d6f27c; }
+.plant a:hover .name, .plant a:focus-visible .name { fill: #d6f27c; }
+
+@media (max-width: 960px) {
+  .habitat { grid-template-columns: 1fr; padding: 130px 24px 0; gap: 40px; }
+  .latest { margin-top: 36px; }
+  .plant text { font-size: 25px; }
+  .plant .count { font-size: 21px; }
+}

@@ -156,13 +156,7 @@ Kubernetes expects Pods to communicate across nodes without application-level NA
 
 Suppose Pod A on Node 1 wants to send a packet to Pod B on Node 2.
 
-Pod A:
-
-`10.244.1.5`
-
-Pod B:
-
-`10.244.2.5`
+Pod A is `10.244.1.5` and Pod B is `10.244.2.5`.
 
 The packet starts with the destination set to `10.244.2.5`.
 
@@ -178,13 +172,9 @@ Two common approaches are overlay networking and direct routing.
 
 An overlay wraps the original Pod packet inside another packet.
 
-The inner packet still has the Pod addresses:
+The inner packet still has the Pod addresses: `10.244.1.5 -> 10.244.2.5`.
 
-`10.244.1.5 -> 10.244.2.5`
-
-The outer packet uses the node addresses:
-
-`192.168.1.10 -> 192.168.1.20`
+The outer packet uses the node addresses: `192.168.1.10 -> 192.168.1.20`.
 
 The physical network only needs to know how to route traffic between the nodes.
 
@@ -204,21 +194,11 @@ The downside is encapsulation overhead. Extra headers reduce the effective MTU u
 
 The other approach is to route Pod traffic directly across the network.
 
-The packet keeps its original Pod IPs:
-
-`10.244.1.5 -> 10.244.2.5`
+The packet keeps its original Pod IPs: `10.244.1.5 -> 10.244.2.5`.
 
 The network needs routes telling it where those Pod CIDRs live.
 
-For example:
-
-Node 1 advertises:
-
-`10.244.1.0/24`
-
-Node 2 advertises:
-
-`10.244.2.0/24`
+For example, Node 1 advertises `10.244.1.0/24` and Node 2 advertises `10.244.2.0/24`.
 
 BGP, the Border Gateway Protocol, can exchange those routes between nodes and physical routers.
 
@@ -236,17 +216,13 @@ Pod-to-Pod traffic inside the cluster is one thing. Traffic going to the interne
 
 Imagine a Pod sends a packet to `8.8.8.8`.
 
-The source address is:
-
-`10.244.1.5`
+The source address is `10.244.1.5`.
 
 Public networks generally don't know how to route replies to private Pod addresses. The cluster needs a way to make that traffic reachable from outside.
 
 One common solution is SNAT.
 
-The packet leaves Node 1 with its source rewritten to:
-
-`192.168.1.10`
+The packet leaves Node 1 with its source rewritten to `192.168.1.10`.
 
 The node keeps track of the translation in conntrack, Linux's connection tracking table. Conntrack records the original and translated address and port information so reply packets can be matched to the connection.
 
@@ -321,13 +297,7 @@ On a typical Linux cluster using kube-proxy in iptables mode, the flow looks rou
 6. The packet is routed toward that Pod.
 7. Conntrack remembers the translation so the reply can be handled correctly.
 
-The destination might change from:
-
-`10.96.0.100:80`
-
-to:
-
-`10.244.2.8:9376`
+The destination might change from `10.96.0.100:80` to `10.244.2.8:9376`.
 
 ![Kubernetes Service ClusterIP, EndpointSlice controller, kube-proxy, DNAT, and conntrack reverse-NAT flow](images/03-service-endpointslice-dnat.png)
 
@@ -397,9 +367,7 @@ If external clients need to reach an application, Kubernetes has other Service t
 
 NodePort exposes a Service on a static port across the nodes.
 
-A client can connect to:
-
-`192.168.1.10:30080`
+A client can connect to `192.168.1.10:30080`.
 
 The networking implementation forwards traffic toward the Service's backend Pods.
 
@@ -425,9 +393,7 @@ Setting `externalTrafficPolicy: Local` keeps traffic on the receiving node and p
 
 Using a Service IP like `10.96.0.100` everywhere isn't particularly convenient.
 
-Kubernetes gives Services DNS names so applications can connect using something like:
-
-`my-app.default.svc.cluster.local`
+Kubernetes gives Services DNS names so applications can connect using something like `my-app.default.svc.cluster.local`.
 
 Most clusters use CoreDNS for this.
 
@@ -453,13 +419,7 @@ options ndots:5
 
 This tells the resolver where to send DNS requests and which search suffixes to try.
 
-If the Pod is in the `default` namespace, a lookup for:
-
-`my-backend`
-
-can be expanded to:
-
-`my-backend.default.svc.cluster.local`
+If the Pod is in the `default` namespace, a lookup for `my-backend` can be expanded to `my-backend.default.svc.cluster.local`.
 
 The resolver doesn't necessarily send only one query. Depending on the name and resolver configuration, it can try several variations.
 
@@ -467,31 +427,9 @@ The resolver doesn't necessarily send only one query. Depending on the name and 
 
 This setting catches people off guard.
 
-With:
+With `options ndots:5`, the resolver treats names with fewer than five dots as candidates for search-suffix expansion.
 
-```text
-options ndots:5
-```
-
-the resolver treats names with fewer than five dots as candidates for search-suffix expansion.
-
-For example, if an application looks up:
-
-`api.example.com`
-
-the resolver may first try:
-
-`api.example.com.default.svc.cluster.local`
-
-then:
-
-`api.example.com.svc.cluster.local`
-
-then:
-
-`api.example.com.cluster.local`
-
-before querying the name as written.
+For example, if an application looks up `api.example.com`, the resolver may first try `api.example.com.default.svc.cluster.local`, then `api.example.com.svc.cluster.local`, then `api.example.com.cluster.local`, before querying the name as written.
 
 This can be surprising when debugging DNS traffic. An application might be looking up an external hostname, but packet captures show several queries with Kubernetes search suffixes attached.
 
@@ -526,9 +464,7 @@ In larger clusters, you may encounter NodeLocal DNSCache.
 
 Instead of sending every DNS query across the network to the central CoreDNS Service, a local DNS cache runs on each node.
 
-It's commonly deployed as a DaemonSet and listens on a local address such as:
-
-`169.254.20.10`
+It's commonly deployed as a DaemonSet and listens on a local address such as `169.254.20.10`.
 
 A Pod sends its DNS request to the local cache.
 

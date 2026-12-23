@@ -22,7 +22,7 @@
 }
 
 /* Reading column */
-.post-body { max-width: 720px; margin: 0 auto; font-size: 18px; line-height: 1.7; overflow-wrap: break-word; }
+.post-body { max-width: 960px; margin: 0 auto; font-size: 19px; line-height: 1.7; overflow-wrap: break-word; }
 .post-body > * + * { margin-top: 1.2em; }
 .post-body h2, .post-body h3 {
   line-height: 1.2;
@@ -51,7 +51,7 @@
   position: relative;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1040px, 100vw - 56px);
+  width: min(1160px, 100vw - 56px);
   max-width: none;
   height: auto;
   margin: 2.2em 0;
@@ -63,14 +63,17 @@
 .post-body code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; }
 .post-body :not(pre) > code {
   padding: 0.15em 0.4em;
-  background: #e6ead3;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* keeps the pill shape when it wraps */
+  background: var(--surface-2);
   color: var(--olive-dark);
   border-radius: 6px;
 }
 .post-body pre {
   padding: 20px 24px;
   overflow-x: auto;
-  background: #16241a;
+  background: #091109;
+  border: 1px solid var(--border);
   color: #e8eedb;
   border-radius: 16px;
   line-height: 1.6;
@@ -98,7 +101,7 @@
 .post-body th { background: var(--surface-2); font-weight: 600; }
 .post-body tbody tr + tr td { border-top: 1px solid var(--border); }
 
-.post-end { max-width: 720px; margin: 56px auto 0; padding-top: 24px; border-top: 1px solid var(--border); }
+.post-end { max-width: 960px; margin: 56px auto 0; padding-top: 24px; border-top: 1px solid var(--border); }
 
 @media (max-width: 640px) {
   .leaf { opacity: 0.25; } /* keep the title and meta readable */

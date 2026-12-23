@@ -8,12 +8,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{{ page.title | escape }}" />
   <meta property="og:description" content="{{ page.description | escape }}" />
-  <meta name="theme-color" content="#f6f3ea" />
+  <meta name="theme-color" content="#0f1c12" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/post.css" />
+  <link rel="stylesheet" href="/css/motion.css" />
+  <script src="/js/transition.js"></script>
 </head>
 <body>
   {% include leaves.html %}
@@ -29,7 +31,8 @@
       <ul class="nav-links">
         <li><a href="/index.html">Home</a></li>
         <li><a href="/about.html">About</a></li>
-        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/blog.html" aria-current="true">Blog</a></li>
+        <li><a href="/contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -55,9 +58,10 @@
   <footer class="site-footer">
     <div class="container">
       <span>&copy; <span id="year"></span> Bearnardd. Grown somewhere in the undergrowth.</span>
-      <span><a href="/index.html">Home</a> &nbsp;&middot;&nbsp; <a href="/about.html">About</a> &nbsp;&middot;&nbsp; <a href="/blog.html">Blog</a></span>
+      <span><a href="/index.html">Home</a> &nbsp;&middot;&nbsp; <a href="/about.html">About</a> &nbsp;&middot;&nbsp; <a href="/blog.html">Blog</a> &nbsp;&middot;&nbsp; <a href="/contact.html">Contact</a></span>
     </div>
   </footer>
   <script src="/js/jungle.js"></script>
+  <script src="/js/motion.js"></script>
 </body>
 </html>
