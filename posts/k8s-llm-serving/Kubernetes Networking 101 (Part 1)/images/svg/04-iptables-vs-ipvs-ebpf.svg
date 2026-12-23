@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<defs>
+      <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+      </filter>
+      <filter id="shadow-sm" x="-4%" y="-8%" width="108%" height="120%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.05"/>
+      </filter>
+      
+        <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+        </marker>
+        <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16A34A"/>
+        </marker>
+        <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+        </marker>
+    </defs>
+<rect width="1200" height="560" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="40" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">FIGURE 4 · DATAPLANE IMPLEMENTATIONS</text>
+<text x="40" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Three Ways Linux Implements Service Load Balancing</text>
+<text x="40" y="81" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B">Comparing lookup complexity, backend selection algorithms, and trade-offs as a cluster grows to thousands of Services.</text>
+<line x1="40" y1="96" x2="1160" y2="96" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="40" y="120" width="360" height="390" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="60.0" y="138.0" width="103.8" height="19" rx="9.5" fill="#FEF3C7"/>
+<text x="111.89500000000001" y="150.92" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#B45309" text-anchor="middle">LEGACY DEFAULT</text>
+<text x="60" y="186" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">iptables</text>
+<rect x="257.6" y="168.0" width="122.4" height="22" rx="11.0" fill="#FFFBEB"/>
+<text x="318.8" y="182.6" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="700" fill="#B45309" text-anchor="middle">O(N) linear scan</text>
+<text x="60" y="208" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.3" font-weight="400" fill="#64748B" text-anchor="start">Netfilter firewall chains programmed by kube-proxy.</text>
+<rect x="60" y="226" width="320" height="114" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1"/>
+<rect x="76" y="262" width="40" height="34" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+<text x="96.0" y="283" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">Pkt</text>
+<line x1="116" y1="279" x2="131" y2="279" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+<rect x="131" y="262" width="34" height="34" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+<text x="148.0" y="283" font-family="Menlo, Courier New, monospace" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">R1</text>
+<line x1="165" y1="279" x2="180" y2="279" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+<rect x="180" y="262" width="34" height="34" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+<text x="197.0" y="283" font-family="Menlo, Courier New, monospace" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">R2</text>
+<line x1="214" y1="279" x2="229" y2="279" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+<rect x="229" y="262" width="28" height="34" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+<text x="243.0" y="283" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">…</text>
+<line x1="257" y1="279" x2="272" y2="279" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+<rect x="272" y="262" width="34" height="34" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+<text x="289.0" y="283" font-family="Menlo, Courier New, monospace" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">RN</text>
+<line x1="306" y1="279" x2="321" y2="279" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+<rect x="321" y="262" width="42" height="34" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+<text x="342.0" y="283" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">Pod</text>
+<text x="220.0" y="320" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#B45309" text-anchor="middle">Checks rules sequentially until match</text>
+<text x="60" y="364" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">LOAD BALANCING</text>
+<text x="60" y="381" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#0F172A" text-anchor="start">Probabilistic random (statistic module)</text>
+<text x="60" y="404" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">STRENGTH</text>
+<text x="60" y="421" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#15803D" text-anchor="start">Universal kernel support · simple &amp; battle-tested</text>
+<text x="60" y="444" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">TRADE-OFF</text>
+<text x="60" y="461" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start">Full rule rewrite &amp; slower matching at 1,000s of Services</text>
+<rect x="60" y="476" width="320" height="22" rx="6" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<text x="220.0" y="491" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#334155" text-anchor="middle">Modern successor: kube-proxy nftables mode</text>
+<rect x="420" y="120" width="360" height="390" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="440.0" y="138.0" width="127.7" height="19" rx="9.5" fill="#DBEAFE"/>
+<text x="503.865" y="150.92" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">SCALABLE KERNEL LB</text>
+<text x="440" y="186" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">IPVS</text>
+<rect x="644.0" y="168.0" width="116.0" height="22" rx="11.0" fill="#EFF6FF"/>
+<text x="702.0" y="182.6" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle">O(1) hash table</text>
+<text x="440" y="208" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.3" font-weight="400" fill="#64748B" text-anchor="start">Purpose-built L4 load balancer inside the Linux kernel.</text>
+<rect x="440" y="226" width="320" height="114" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+<rect x="462" y="262" width="56" height="36" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+<text x="490" y="284" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">Packet</text>
+<line x1="518" y1="280" x2="552" y2="280" stroke="#2563EB" stroke-width="1.9" marker-end="url(#arr-blue)"/>
+<rect x="554" y="246" width="96" height="68" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3"/>
+<text x="602" y="263" font-family="Menlo, Courier New, monospace" font-size="9.2" font-weight="400" fill="#64748B" text-anchor="middle">vip_1 → {…}</text>
+<rect x="560" y="270" width="84" height="17" rx="4" fill="#DBEAFE" stroke="none" stroke-width="0"/>
+<text x="602" y="282" font-family="Menlo, Courier New, monospace" font-size="9.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">vip_2 → {…}</text>
+<text x="602" y="301" font-family="Menlo, Courier New, monospace" font-size="9.2" font-weight="400" fill="#64748B" text-anchor="middle">vip_k → {…}</text>
+<line x1="650" y1="280" x2="684" y2="280" stroke="#16A34A" stroke-width="1.9" marker-end="url(#arr-green)"/>
+<rect x="686" y="262" width="54" height="36" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+<text x="713" y="284" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">Pod B</text>
+<text x="600.0" y="327" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1D4ED8" text-anchor="middle">Direct O(1) lookup by VIP:port hash</text>
+<text x="440" y="364" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">LOAD BALANCING</text>
+<text x="440" y="381" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#0F172A" text-anchor="start">RR · Least Conn · Weighted RR · Locality</text>
+<text x="440" y="404" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">STRENGTH</text>
+<text x="440" y="421" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#15803D" text-anchor="start">Constant-time lookup · richer LB algorithms</text>
+<text x="440" y="444" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">TRADE-OFF</text>
+<text x="440" y="461" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start">Still relies on iptables/nftables for SNAT &amp; some rules</text>
+<rect x="440" y="476" width="320" height="22" rx="6" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<text x="600.0" y="491" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#334155" text-anchor="middle">Requires ip_vs kernel modules enabled</text>
+<rect x="800" y="120" width="360" height="390" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="820.0" y="138.0" width="151.7" height="19" rx="9.5" fill="#EDE9FE"/>
+<text x="895.835" y="150.92" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6D28D9" text-anchor="middle">MODERN CNI REPLACEMENT</text>
+<text x="820" y="186" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">eBPF (e.g., Cilium)</text>
+<rect x="1030.4" y="168.0" width="109.6" height="22" rx="11.0" fill="#F5F3FF"/>
+<text x="1085.2" y="182.6" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="700" fill="#6D28D9" text-anchor="middle">O(1) eBPF maps</text>
+<text x="820" y="208" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.3" font-weight="400" fill="#64748B" text-anchor="start">Programmable kernel hooks attached at socket / TC layer.</text>
+<rect x="820" y="226" width="320" height="114" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.1"/>
+<rect x="842" y="248" width="56" height="36" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+<text x="870" y="270" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">Socket</text>
+<line x1="898" y1="266" x2="932" y2="266" stroke="#7C3AED" stroke-width="1.9" marker-end="url(#arr-violet)"/>
+<rect x="934" y="244" width="96" height="44" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="982" y="263" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6D28D9" text-anchor="middle">eBPF Map</text>
+<text x="982" y="278" font-family="Menlo, Courier New, monospace" font-size="9" font-weight="400" fill="#64748B" text-anchor="middle">in-kernel O(1)</text>
+<line x1="1030" y1="266" x2="1064" y2="266" stroke="#16A34A" stroke-width="1.9" marker-end="url(#arr-green)"/>
+<rect x="1066" y="248" width="54" height="36" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1093" y="270" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">Pod B</text>
+<rect x="892" y="300" width="176" height="26" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="980" y="317" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#64748B" text-anchor="middle">iptables / kube-proxy skipped</text>
+<text x="820" y="364" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">LOAD BALANCING</text>
+<text x="820" y="381" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#0F172A" text-anchor="start">Hash / Maglev consistent hashing</text>
+<text x="820" y="404" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">STRENGTH</text>
+<text x="820" y="421" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#15803D" text-anchor="start">Fastest datapath · deep observability · drops kube-proxy</text>
+<text x="820" y="444" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">TRADE-OFF</text>
+<text x="820" y="461" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.9" font-weight="500" fill="#334155" text-anchor="start">Needs newer kernel &amp; CNI owning full datapath</text>
+<rect x="820" y="476" width="320" height="22" rx="6" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<text x="980.0" y="491" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#334155" text-anchor="middle">Bypasses Netfilter chain traversal entirely</text>
+<text x="40" y="536" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">Note:</text>
+<text x="78" y="536" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">In iptables mode, kube-proxy approximates equal weights by chaining probabilities (1/N, 1/(N-1), …). Policy/firewall hook ordering varies by traffic direction and CNI.</text>
+</svg>

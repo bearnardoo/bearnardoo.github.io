@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+<defs>
+      <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+      </filter>
+      <filter id="shadow-sm" x="-4%" y="-8%" width="108%" height="120%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.05"/>
+      </filter>
+      
+        <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+        </marker>
+        <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16A34A"/>
+        </marker>
+        <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+        </marker>
+    </defs>
+<rect width="1200" height="680" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="40" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">FIGURE 1 · SINGLE-NODE PLUMBING</text>
+<text x="40" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Inside a Kubernetes Node: Namespaces, veth Pairs, and hostNetwork</text>
+<text x="40" y="81" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B">Regular Pods get an isolated Linux network namespace wired via a veth pair; hostNetwork Pods share the node&#x27;s own stack.</text>
+<line x1="40" y1="96" x2="1160" y2="96" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="40" y="118" width="1120" height="492" rx="14" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="60.0" y="134.0" width="59.7" height="20" rx="10.0" fill="#E2E8F0"/>
+<text x="89.845" y="147.78" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">NODE 1</text>
+<text x="136" y="148" font-family="Menlo, Courier New, monospace" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start">Node IP: 192.168.1.10</text>
+<rect x="336.0" y="134.0" width="167.2" height="20" rx="10.0" fill="#DBEAFE"/>
+<text x="419.6" y="147.6" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle">POD CIDR: 10.244.1.0/24</text>
+<text x="1140" y="148" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748B" text-anchor="end">Linux Kernel</text>
+<rect x="62" y="174" width="470" height="412" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="84" y="200" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="start" letter-spacing="0.7">HOST NETWORK NAMESPACE (DEFAULT)</text>
+<text x="84" y="217" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Default interfaces, routes, and sockets owned by the node OS</text>
+<rect x="84" y="236" width="200" height="74" rx="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" filter="url(#shadow)"/>
+<rect x="98.0" y="248.0" width="40.0" height="18" rx="9.0" fill="#CCFBF1"/>
+<text x="118.0" y="260.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">NIC</text>
+<text x="146" y="261" font-family="Menlo, Courier New, monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">eth0</text>
+<text x="98" y="286" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">192.168.1.10/24</text>
+<text x="98" y="301" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">Physical / VPC underlay</text>
+<rect x="84" y="330" width="200" height="74" rx="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" filter="url(#shadow)"/>
+<rect x="98.0" y="342.0" width="55.9" height="18" rx="9.0" fill="#CCFBF1"/>
+<text x="125.955" y="354.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">DAEMON</text>
+<text x="162" y="355" font-family="Menlo, Courier New, monospace" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">kubelet</text>
+<text x="98" y="380" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Health probes hit</text>
+<text x="98" y="396" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">Pod IP directly (no NAT)</text>
+<rect x="84" y="424" width="426" height="78" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" stroke-dasharray="5,3"/>
+<rect x="98.0" y="436.0" width="123.4" height="18" rx="9.0" fill="#FEF3C7"/>
+<text x="159.68" y="448.42" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="700" fill="#B45309" text-anchor="middle">hostNetwork: true</text>
+<text x="98" y="474" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">System Pod (e.g., kube-proxy, CNI agent)</text>
+<text x="98" y="491" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Shares Node IP 192.168.1.10 · No Pod IP · No veth pair</text>
+<rect x="310" y="236" width="200" height="168" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="324.0" y="250.0" width="43.9" height="18" rx="9.0" fill="#CCFBF1"/>
+<text x="345.97" y="262.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">GLUE</text>
+<text x="324" y="286" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Bridge / Routing</text>
+<text x="324" y="305" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="600" fill="#0F766E" text-anchor="start">cni0 · 10.244.1.1</text>
+<line x1="324" y1="318" x2="496" y2="318" stroke="#94A3B8" stroke-width="1" marker-end="url(#arr-muted)"/>
+<text x="324" y="336" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="400" fill="#334155" text-anchor="start">• vethA (host-side)</text>
+<text x="324" y="355" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="400" fill="#334155" text-anchor="start">• vethB (host-side)</text>
+<text x="324" y="376" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">• Netfilter / eBPF hooks</text>
+<text x="324" y="392" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">• Node routing table</text>
+<line x1="284" y1="273" x2="308" y2="273" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)" marker-start="url(#arr-teal)"/>
+<line x1="284" y1="367" x2="308" y2="367" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<rect x="84" y="518" width="426" height="48" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="98" y="539" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="start">ip route (host):</text>
+<text x="218" y="539" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="400" fill="#0F172A" text-anchor="start">10.244.1.0/24 dev cni0</text>
+<text x="98" y="556" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">Remote Pod CIDRs (e.g. 10.244.2.0/24) leave via eth0 or tunnel</text>
+<rect x="672" y="174" width="466" height="208" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="694" y="200" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="start" letter-spacing="0.7">POD A · ISOLATED NETWORK NAMESPACE</text>
+<rect x="1030.8" y="185.0" width="87.2" height="20" rx="10.0" fill="#DBEAFE"/>
+<text x="1074.3999999999999" y="198.78" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">10.244.1.5</text>
+<rect x="694" y="218" width="198" height="142" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="708" y="240" font-family="Menlo, Courier New, monospace" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="start">eth0</text>
+<text x="750" y="240" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">(pod-side veth)</text>
+<text x="708" y="263" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="400" fill="#0F172A" text-anchor="start">IP:  10.244.1.5/24</text>
+<text x="708" y="282" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="400" fill="#0F172A" text-anchor="start">lo:  127.0.0.1</text>
+<text x="708" y="301" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="400" fill="#0F172A" text-anchor="start">gw:  10.244.1.1</text>
+<text x="708" y="323" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">Own routing table &amp;</text>
+<text x="708" y="339" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">port range 0–65535</text>
+<rect x="910" y="218" width="206" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1013" y="242" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Container 1: App</text>
+<text x="1013" y="260" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">listens on :8080</text>
+<rect x="910" y="304" width="206" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1013" y="328" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Container 2: Sidecar</text>
+<text x="1013" y="346" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">calls localhost:8080</text>
+<line x1="1013" y1="303" x2="1013" y2="275" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+<rect x="983.1" y="280.5" width="59.9" height="17" rx="6" fill="#DBEAFE"/>
+<text x="1013" y="292.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1D4ED8" text-anchor="middle">shared lo</text>
+<rect x="672" y="412" width="466" height="174" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="694" y="438" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="start" letter-spacing="0.7">POD B · ISOLATED NETWORK NAMESPACE</text>
+<rect x="1030.8" y="423.0" width="87.2" height="20" rx="10.0" fill="#DBEAFE"/>
+<text x="1074.3999999999999" y="436.78" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">10.244.1.6</text>
+<rect x="694" y="456" width="198" height="108" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="708" y="478" font-family="Menlo, Courier New, monospace" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="start">eth0</text>
+<text x="708" y="500" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="400" fill="#0F172A" text-anchor="start">IP:  10.244.1.6/24</text>
+<text x="708" y="519" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="400" fill="#0F172A" text-anchor="start">lo:  127.0.0.1</text>
+<text x="708" y="538" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="400" fill="#0F172A" text-anchor="start">gw:  10.244.1.1</text>
+<rect x="910" y="468" width="206" height="84" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1013" y="503" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Container: Worker</text>
+<text x="1013" y="523" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">listens on :8080</text>
+<text x="1013" y="540" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="400" fill="#0F766E" text-anchor="middle">(no port clash with Pod A)</text>
+<path d="M 510 302 L 592 302 L 592 276 L 672 276" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-rose)" marker-start="url(#arr-rose)"/>
+<rect x="550.9" y="250.0" width="82.2" height="20" rx="6" fill="#FFE4E6"/>
+<text x="592" y="263.6" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="600" fill="#BE123C" text-anchor="middle">veth pair A</text>
+<path d="M 510 344 L 592 344 L 592 500 L 672 500" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-rose)" marker-start="url(#arr-rose)"/>
+<rect x="550.9" y="452.0" width="82.2" height="20" rx="6" fill="#FFE4E6"/>
+<text x="592" y="465.6" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="600" fill="#BE123C" text-anchor="middle">veth pair B</text>
+<text x="40" y="646" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start">Takeaway:</text>
+<text x="108" y="646" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">Every container in a Pod shares one netns (so sidecars use localhost and ports cannot collide inside a Pod). Separate Pods get separate veth pairs and IPs.</text>
+<rect x="40" y="622" width="1120" height="1" rx="0" fill="#E2E8F0" stroke="none" stroke-width="0"/>
+</svg>

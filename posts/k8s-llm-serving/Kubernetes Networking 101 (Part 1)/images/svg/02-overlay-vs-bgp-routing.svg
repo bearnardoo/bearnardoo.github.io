@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+<defs>
+      <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+      </filter>
+      <filter id="shadow-sm" x="-4%" y="-8%" width="108%" height="120%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.05"/>
+      </filter>
+      
+        <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+        </marker>
+        <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16A34A"/>
+        </marker>
+        <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+        </marker>
+    </defs>
+<rect width="1200" height="660" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="40" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">FIGURE 2 · CROSS-NODE DATA PLANE</text>
+<text x="40" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Moving Packets Between Nodes: Overlay Encapsulation vs. Direct Routing</text>
+<text x="40" y="81" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B">Both architectures preserve Pod source/destination IPs end-to-end with no NAT inside the cluster.</text>
+<line x1="40" y1="96" x2="1160" y2="96" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="40" y="118" width="1120" height="240" rx="14" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.4" filter="url(#shadow)"/>
+<rect x="62.0" y="134.0" width="240.5" height="20" rx="10.0" fill="#FFE4E6"/>
+<text x="182.25" y="147.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#BE123C" text-anchor="middle">OPTION A · OVERLAY (VXLAN / GENEVE)</text>
+<text x="1138" y="148" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748B" text-anchor="end">Works on any VPC/underlay  ·  CPU cost + smaller MTU</text>
+<rect x="62" y="170" width="244" height="152" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+<text x="78" y="192" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Node A</text>
+<text x="132" y="192" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">192.168.1.10</text>
+<rect x="78" y="206" width="212" height="62" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+<text x="184" y="231" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Pod A</text>
+<text x="184" y="250" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#0F172A" text-anchor="middle">10.244.1.5</text>
+<rect x="120.1" y="282.0" width="127.7" height="22" rx="11.0" fill="#FFE4E6"/>
+<text x="184.0" y="296.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#BE123C" text-anchor="middle">1. ENCAP AT NODE A</text>
+<rect x="894" y="170" width="244" height="152" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+<text x="910" y="192" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Node B</text>
+<text x="964" y="192" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">192.168.1.20</text>
+<rect x="910" y="206" width="212" height="62" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+<text x="1016" y="231" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Pod B</text>
+<text x="1016" y="250" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#0F172A" text-anchor="middle">10.244.2.5</text>
+<rect x="952.1" y="282.0" width="127.7" height="22" rx="11.0" fill="#CCFBF1"/>
+<text x="1016.0" y="296.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">3. DECAP AT NODE B</text>
+<line x1="306" y1="246" x2="368" y2="246" stroke="#E11D48" stroke-width="2.3" marker-end="url(#arr-rose)"/>
+<line x1="832" y1="246" x2="894" y2="246" stroke="#E11D48" stroke-width="2.3" marker-end="url(#arr-rose)"/>
+<rect x="372" y="178" width="456" height="134" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="600" y="199" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#BE123C" text-anchor="middle" letter-spacing="0.6">2. ON THE PHYSICAL WIRE (ENCAPSULATED)</text>
+<text x="600" y="217" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="700" fill="#BE123C" text-anchor="middle">Outer Header:  192.168.1.10 → 192.168.1.20   (VXLAN / Geneve)</text>
+<rect x="396" y="230" width="408" height="66" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="600" y="251" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.6" font-weight="700" fill="#1D4ED8" text-anchor="middle" letter-spacing="0.5">INNER POD PACKET (UNTOUCHED)</text>
+<text x="600" y="272" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">Src: 10.244.1.5  →  Dst: 10.244.2.5   |  Payload</text>
+<text x="600" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle">Underlay switches only see Node IPs (192.168.1.x); they never need routes for Pod CIDRs.</text>
+<rect x="40" y="378" width="1120" height="240" rx="14" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4" filter="url(#shadow)"/>
+<rect x="62.0" y="394.0" width="272.0" height="20" rx="10.0" fill="#CCFBF1"/>
+<text x="198.0" y="407.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0F766E" text-anchor="middle">OPTION B · DIRECT ROUTING (BGP / NATIVE)</text>
+<text x="1138" y="408" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748B" text-anchor="end">No encap / MTU overhead  ·  Needs BGP peering or flat L2</text>
+<rect x="62" y="430" width="244" height="152" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+<text x="78" y="452" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Node A</text>
+<text x="132" y="452" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">192.168.1.10</text>
+<rect x="78" y="466" width="212" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+<text x="184" y="490" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Pod A · 10.244.1.5</text>
+<text x="184" y="509" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">No outer tunnel header</text>
+<rect x="78" y="534" width="212" height="34" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="184" y="555" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0F766E" text-anchor="middle">BGP Agent (e.g., BIRD)</text>
+<rect x="894" y="430" width="244" height="152" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+<text x="910" y="452" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="start">Node B</text>
+<text x="964" y="452" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">192.168.1.20</text>
+<rect x="910" y="466" width="212" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+<text x="1016" y="490" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Pod B · 10.244.2.5</text>
+<text x="1016" y="509" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">Standard IP delivery</text>
+<rect x="910" y="534" width="212" height="34" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="1016" y="555" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0F766E" text-anchor="middle">BGP Agent (e.g., BIRD)</text>
+<rect x="496" y="454" width="208" height="120" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="600" y="480" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E" text-anchor="middle">Physical / ToR Router</text>
+<line x1="516" y1="492" x2="684" y2="492" stroke="#94A3B8" stroke-width="1" marker-end="url(#arr-muted)"/>
+<text x="600" y="514" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">Routing Table (learned)</text>
+<text x="600" y="535" font-family="Menlo, Courier New, monospace" font-size="9.8" font-weight="400" fill="#0F172A" text-anchor="middle">10.244.1.0/24 → 192.168.1.10</text>
+<text x="600" y="554" font-family="Menlo, Courier New, monospace" font-size="9.8" font-weight="400" fill="#0F172A" text-anchor="middle">10.244.2.0/24 → 192.168.1.20</text>
+<line x1="306" y1="490" x2="494" y2="490" stroke="#2563EB" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+<rect x="324.6" y="464.5" width="150.9" height="19" rx="6" fill="#DBEAFE"/>
+<text x="400" y="477.456" font-family="Menlo, Courier New, monospace" font-size="9.6" font-weight="600" fill="#1D4ED8" text-anchor="middle">10.244.1.5 → 10.244.2.5</text>
+<line x1="704" y1="490" x2="894" y2="490" stroke="#2563EB" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+<rect x="723.6" y="464.5" width="150.9" height="19" rx="6" fill="#DBEAFE"/>
+<text x="799" y="477.456" font-family="Menlo, Courier New, monospace" font-size="9.6" font-weight="600" fill="#1D4ED8" text-anchor="middle">10.244.1.5 → 10.244.2.5</text>
+<path d="M 290 551 L 494 551" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+<rect x="325.6" y="542.0" width="140.9" height="18" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1"/>
+<text x="396" y="554.348" font-family="Menlo, Courier New, monospace" font-size="9.3" font-weight="600" fill="#0F766E" text-anchor="middle">announce 10.244.1.0/24</text>
+<path d="M 910 551 L 706 551" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+<rect x="733.6" y="542.0" width="140.9" height="18" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1"/>
+<text x="804" y="554.348" font-family="Menlo, Courier New, monospace" font-size="9.3" font-weight="600" fill="#0F766E" text-anchor="middle">announce 10.244.2.0/24</text>
+<text x="600" y="602" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle">Pod packets hit the wire unencapsulated — standard tools like tcpdump work seamlessly across nodes.</text>
+<text x="40" y="642" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">Note:</text>
+<text x="78" y="642" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Leaving the cluster for the public internet (e.g., 8.8.8.8) is separate: the node applies SNAT (masquerading) so replies return to the Node IP, then reverses it via conntrack.</text>
+</svg>

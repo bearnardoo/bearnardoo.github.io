@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470">
+<defs>
+      <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+      </filter>
+      <filter id="shadow-sm" x="-4%" y="-8%" width="108%" height="120%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.05"/>
+      </filter>
+      
+        <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+        </marker>
+        <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16A34A"/>
+        </marker>
+        <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+        </marker>
+    </defs>
+<rect width="1200" height="470" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="40" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">SERVICE TYPE · LOADBALANCER</text>
+<text x="40" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Exposing a Service Externally with LoadBalancer</text>
+<text x="40" y="81" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B">Builds on top of NodePort and ClusterIP by provisioning an external load balancer in front of your cluster nodes.</text>
+<line x1="40" y1="96" x2="1160" y2="96" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="40" y="212" width="160" height="108" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="86.1" y="228.0" width="67.9" height="18" rx="9.0" fill="#E2E8F0"/>
+<text x="120.0" y="240.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">INTERNET</text>
+<text x="120" y="268" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Users / Clients</text>
+<text x="120" y="290" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Public traffic</text>
+<rect x="246" y="198" width="216" height="136" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="288.9" y="214.0" width="130.1" height="18" rx="9.0" fill="#DBEAFE"/>
+<text x="354.0" y="226.312" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">CLOUD / EXTERNAL LB</text>
+<text x="354" y="250" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Load Balancer</text>
+<text x="354" y="274" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">203.0.113.10:80</text>
+<text x="354" y="297" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">Provisioned by cloud</text>
+<text x="354" y="312" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">provider or MetalLB</text>
+<rect x="510" y="118" width="650" height="314" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="530.0" y="134.0" width="133.4" height="20" rx="10.0" fill="#EDE9FE"/>
+<text x="596.7" y="147.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#6D28D9" text-anchor="middle">KUBERNETES CLUSTER</text>
+<rect x="534" y="176" width="196" height="98" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="632" y="208" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Node 1</text>
+<text x="632" y="230" font-family="Menlo, Courier New, monospace" font-size="10.2" font-weight="700" fill="#B45309" text-anchor="middle">192.168.1.10:30080</text>
+<text x="632" y="252" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">NodePort target</text>
+<rect x="534" y="308" width="196" height="98" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="632" y="340" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Node 2</text>
+<text x="632" y="362" font-family="Menlo, Courier New, monospace" font-size="10.2" font-weight="700" fill="#B45309" text-anchor="middle">192.168.1.20:30080</text>
+<text x="632" y="384" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">NodePort target</text>
+<rect x="780" y="222" width="146" height="118" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="853" y="260" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="middle">ClusterIP</text>
+<text x="853" y="282" font-family="Menlo, Courier New, monospace" font-size="9.8" font-weight="700" fill="#0F172A" text-anchor="middle">10.96.0.100:80</text>
+<text x="853" y="304" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">DNAT</text>
+<rect x="976" y="176" width="162" height="98" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1057" y="212" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#15803D" text-anchor="middle">Pod A</text>
+<text x="1057" y="235" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="700" fill="#0F172A" text-anchor="middle">10.244.1.5:9376</text>
+<text x="1057" y="256" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">Backend</text>
+<rect x="976" y="308" width="162" height="98" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1057" y="344" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#15803D" text-anchor="middle">Pod B</text>
+<text x="1057" y="367" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="700" fill="#0F172A" text-anchor="middle">10.244.2.8:9376</text>
+<text x="1057" y="388" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">Backend</text>
+<line x1="200" y1="266" x2="244" y2="266" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<path d="M 462 250 L 496 250 L 496 225 L 532 225" fill="none" stroke="#D97706" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-amber)"/>
+<path d="M 462 282 L 496 282 L 496 357 L 532 357" fill="none" stroke="#D97706" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-amber)"/>
+<path d="M 730 225 L 755 225 L 755 264 L 778 264" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+<path d="M 730 357 L 755 357 L 755 298 L 778 298" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+<path d="M 926 264 L 951 264 L 951 225 L 974 225" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
+<path d="M 926 298 L 951 298 L 951 357 L 974 357" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
+<text x="40" y="452" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">Note:</text>
+<text x="80" y="452" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Clients only talk to the single stable load balancer IP (203.0.113.10), while the LB spreads connections across healthy cluster nodes.</text>
+</svg>

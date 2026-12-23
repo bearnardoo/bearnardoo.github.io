@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470">
+<defs>
+      <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+      </filter>
+      <filter id="shadow-sm" x="-4%" y="-8%" width="108%" height="120%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.05"/>
+      </filter>
+      
+        <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+        </marker>
+        <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16A34A"/>
+        </marker>
+        <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+        </marker>
+    </defs>
+<rect width="1200" height="470" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="40" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">SERVICE TYPE · NODEPORT</text>
+<text x="40" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Exposing a Service Externally with NodePort</text>
+<text x="40" y="81" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B">Kubernetes still creates a ClusterIP underneath, then opens the same static port (30080) on every node.</text>
+<line x1="40" y1="96" x2="1160" y2="96" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="40" y="212" width="194" height="108" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="103.1" y="228.0" width="67.9" height="18" rx="9.0" fill="#E2E8F0"/>
+<text x="137.0" y="240.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">EXTERNAL</text>
+<text x="137" y="266" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">External Client</text>
+<text x="137" y="288" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#64748B" text-anchor="middle">Calls any node IP</text>
+<text x="137" y="304" font-family="Menlo, Courier New, monospace" font-size="10.2" font-weight="400" fill="#0F172A" text-anchor="middle">192.168.1.10:30080</text>
+<rect x="318" y="118" width="842" height="314" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="338.0" y="134.0" width="133.4" height="20" rx="10.0" fill="#EDE9FE"/>
+<text x="404.7" y="147.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#6D28D9" text-anchor="middle">KUBERNETES CLUSTER</text>
+<rect x="344" y="176" width="226" height="98" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="457" y="204" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Node 1</text>
+<text x="457" y="225" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#B45309" text-anchor="middle">192.168.1.10:30080</text>
+<text x="457" y="247" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">NodePort opens on</text>
+<text x="457" y="261" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="middle">every node (30000–32767)</text>
+<rect x="344" y="308" width="226" height="98" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="457" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Node 2</text>
+<text x="457" y="357" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#B45309" text-anchor="middle">192.168.1.20:30080</text>
+<text x="457" y="379" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">NodePort opens on</text>
+<text x="457" y="393" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="middle">every node (30000–32767)</text>
+<rect x="650" y="222" width="210" height="118" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="704.4" y="238.0" width="101.1" height="18" rx="9.0" fill="#EDE9FE"/>
+<text x="755.0" y="250.312" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#6D28D9" text-anchor="middle">UNDERLYING VIP</text>
+<text x="755" y="274" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#6D28D9" text-anchor="middle">ClusterIP Service</text>
+<text x="755" y="296" font-family="Menlo, Courier New, monospace" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="middle">10.96.0.100:80</text>
+<text x="755" y="319" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="middle">DNAT + conntrack</text>
+<rect x="936" y="176" width="202" height="98" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1037" y="210" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="middle">Backend Pod A (Node 1)</text>
+<text x="1037" y="234" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="700" fill="#0F172A" text-anchor="middle">10.244.1.5:9376</text>
+<text x="1037" y="256" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">Ready Endpoint</text>
+<rect x="936" y="308" width="202" height="98" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1037" y="342" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="middle">Backend Pod B (Node 2)</text>
+<text x="1037" y="366" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="700" fill="#0F172A" text-anchor="middle">10.244.2.8:9376</text>
+<text x="1037" y="388" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">Ready Endpoint</text>
+<path d="M 234 252 L 284 252 L 284 225 L 342 225" fill="none" stroke="#D97706" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-amber)"/>
+<rect x="259.3" y="203.0" width="49.3" height="18" rx="6" fill="#FEF3C7"/>
+<text x="284" y="215.42" font-family="Menlo, Courier New, monospace" font-size="9.5" font-weight="600" fill="#B45309" text-anchor="middle">:30080</text>
+<path d="M 234 282 L 284 282 L 284 357 L 342 357" fill="none" stroke="#94A3B8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arr-muted)"/>
+<path d="M 570 225 L 610 225 L 610 264 L 648 264" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+<path d="M 570 357 L 610 357 L 610 298 L 648 298" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+<path d="M 860 264 L 898 264 L 898 225 L 934 225" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
+<path d="M 860 298 L 898 298 L 898 357 L 934 357" fill="none" stroke="#16A34A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-green)"/>
+<text x="40" y="452" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">Note:</text>
+<text x="80" y="452" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">With externalTrafficPolicy: Cluster (default), Node 1 can forward requests to Pod B on Node 2 (extra hop + SNAT). Local keeps traffic on the receiving node.</text>
+</svg>

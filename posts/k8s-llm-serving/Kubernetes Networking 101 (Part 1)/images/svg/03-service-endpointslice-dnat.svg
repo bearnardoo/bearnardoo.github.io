@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+<defs>
+      <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+      </filter>
+      <filter id="shadow-sm" x="-4%" y="-8%" width="108%" height="120%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.05"/>
+      </filter>
+      
+        <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+        </marker>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+        </marker>
+        <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16A34A"/>
+        </marker>
+        <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+        </marker>
+    </defs>
+<rect width="1200" height="640" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="40" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">FIGURE 3 · SERVICES &amp; VIRTUAL IPS</text>
+<text x="40" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Control Plane Sync and Data Plane DNAT Behind a ClusterIP</text>
+<text x="40" y="81" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B">A ClusterIP never lives on a network card. Controllers sync ready Pod IPs; the kernel rewrites destinations per connection via conntrack.</text>
+<line x1="40" y1="96" x2="1160" y2="96" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="40" y="118" width="1120" height="212" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+<rect x="62.0" y="132.0" width="253.1" height="20" rx="10.0" fill="#EDE9FE"/>
+<text x="188.55" y="145.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#6D28D9" text-anchor="middle">CONTROL PLANE · DISCOVERY &amp; RULE SYNC</text>
+<rect x="62" y="168" width="224" height="132" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<rect x="76.0" y="180.0" width="61.9" height="18" rx="9.0" fill="#EDE9FE"/>
+<text x="106.9475" y="192.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6D28D9" text-anchor="middle">SERVICE</text>
+<text x="76" y="216" font-family="Menlo, Courier New, monospace" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">my-backend</text>
+<text x="76" y="239" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#6D28D9" text-anchor="start">ClusterIP: 10.96.0.100</text>
+<text x="76" y="259" font-family="Menlo, Courier New, monospace" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">selector:  app=backend</text>
+<text x="76" y="279" font-family="Menlo, Courier New, monospace" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">port: 80 → targetPort: 9376</text>
+<rect x="342" y="168" width="230" height="132" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<rect x="356.0" y="180.0" width="79.8" height="18" rx="9.0" fill="#FEF3C7"/>
+<text x="395.925" y="192.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#B45309" text-anchor="middle">CONTROLLER</text>
+<text x="356" y="216" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">EndpointSlice Controller</text>
+<text x="356" y="237" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">(in kube-controller-manager)</text>
+<text x="356" y="261" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Matches Service selector</text>
+<text x="356" y="278" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">against ready Pods &amp; writes</text>
+<text x="356" y="294" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">chunked EndpointSlices.</text>
+<rect x="628" y="168" width="230" height="132" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="642.0" y="180.0" width="97.8" height="18" rx="9.0" fill="#DBEAFE"/>
+<text x="690.9025" y="192.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">ENDPOINTSLICE</text>
+<text x="642" y="216" font-family="Menlo, Courier New, monospace" font-size="12" font-weight="700" fill="#0F172A" text-anchor="start">my-backend-x9f2k</text>
+<text x="642" y="241" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="400" fill="#15803D" text-anchor="start">• 10.244.1.5:9376  ready</text>
+<text x="642" y="260" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="400" fill="#15803D" text-anchor="start">• 10.244.2.8:9376  ready</text>
+<text x="642" y="279" font-family="Menlo, Courier New, monospace" font-size="10.5" font-weight="400" fill="#15803D" text-anchor="start">• 10.244.3.12:9376 ready</text>
+<rect x="914" y="168" width="224" height="132" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="928.0" y="180.0" width="67.9" height="18" rx="9.0" fill="#CCFBF1"/>
+<text x="961.94" y="192.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">PER NODE</text>
+<text x="928" y="216" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">kube-proxy / CNI</text>
+<text x="928" y="239" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Watches API Server</text>
+<text x="928" y="258" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Programs kernel forwarding</text>
+<text x="928" y="277" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="start">rules or eBPF maps.</text>
+<line x1="286" y1="234" x2="340" y2="234" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr-violet)"/>
+<rect x="295.7" y="208.0" width="34.6" height="16" rx="6" fill="#FFFFFF"/>
+<text x="313" y="219.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#6D28D9" text-anchor="middle">reads</text>
+<line x1="572" y1="234" x2="626" y2="234" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+<rect x="579.0" y="208.0" width="39.9" height="16" rx="6" fill="#FFFFFF"/>
+<text x="599" y="219.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#B45309" text-anchor="middle">writes</text>
+<line x1="858" y1="234" x2="912" y2="234" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="867.7" y="208.0" width="34.6" height="16" rx="6" fill="#FFFFFF"/>
+<text x="885" y="219.42" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1D4ED8" text-anchor="middle">watch</text>
+<path d="M 1026 300 L 1026 350 L 600 350 L 600 382" fill="none" stroke="#0D9488" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+<rect x="701.0" y="340.0" width="238.0" height="20" rx="6" fill="#F8FAFC" stroke="#0D9488" stroke-width="1"/>
+<text x="820" y="353.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" fill="#0F766E" text-anchor="middle">programs DNAT rules / maps on every node</text>
+<rect x="40" y="366" width="1120" height="230" rx="14" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4" filter="url(#shadow)"/>
+<rect x="62.0" y="380.0" width="278.3" height="20" rx="10.0" fill="#CCFBF1"/>
+<text x="201.15" y="393.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0F766E" text-anchor="middle">DATA PLANE · PACKET FLOW (PER CONNECTION)</text>
+<rect x="62" y="424" width="214" height="108" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="169" y="456" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">Client Pod</text>
+<text x="169" y="478" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#0F172A" text-anchor="middle">10.244.1.9</text>
+<text x="169" y="502" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Sees only 10.96.0.100:80</text>
+<rect x="438" y="410" width="324" height="148" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="600" y="436" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle">Linux Kernel (Netfilter / eBPF)</text>
+<text x="600" y="455" font-family="Menlo, Courier New, monospace" font-size="9.8" font-weight="400" fill="#64748B" text-anchor="middle">nat/OUTPUT (local) · nat/PREROUTING (remote)</text>
+<rect x="460" y="468" width="280" height="34" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.1"/>
+<text x="600" y="489" font-family="Menlo, Courier New, monospace" font-size="10" font-weight="700" fill="#0F172A" text-anchor="middle">1. DNAT: 10.96.0.100:80 → 10.244.2.8:9376</text>
+<rect x="460" y="510" width="280" height="34" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.1"/>
+<text x="600" y="531" font-family="Menlo, Courier New, monospace" font-size="10.3" font-weight="700" fill="#0F766E" text-anchor="middle">2. conntrack saves mapping for reply</text>
+<rect x="924" y="424" width="214" height="108" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1031" y="456" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#15803D" text-anchor="middle">Backend Pod B</text>
+<text x="1031" y="478" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="400" fill="#0F172A" text-anchor="middle">10.244.2.8:9376</text>
+<text x="1031" y="502" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Replies to 10.244.1.9</text>
+<line x1="276" y1="462" x2="436" y2="462" stroke="#7C3AED" stroke-width="2.3" marker-end="url(#arr-violet)"/>
+<rect x="292.5" y="434.5" width="127.1" height="19" rx="6" fill="#EDE9FE"/>
+<text x="356" y="447.456" font-family="Menlo, Courier New, monospace" font-size="9.6" font-weight="600" fill="#6D28D9" text-anchor="middle">Dst: 10.96.0.100:80</text>
+<line x1="762" y1="462" x2="922" y2="462" stroke="#16A34A" stroke-width="2.3" marker-end="url(#arr-green)"/>
+<rect x="775.5" y="434.5" width="133.0" height="19" rx="6" fill="#DCFCE7"/>
+<text x="842" y="447.456" font-family="Menlo, Courier New, monospace" font-size="9.6" font-weight="600" fill="#15803D" text-anchor="middle">Dst: 10.244.2.8:9376</text>
+<line x1="924" y1="514" x2="764" y2="514" stroke="#475569" stroke-width="1.9" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+<rect x="778.7" y="526.0" width="130.6" height="18" rx="6" fill="#E2E8F0"/>
+<text x="844" y="538.384" font-family="Menlo, Courier New, monospace" font-size="9.4" font-weight="600" fill="#334155" text-anchor="middle">Src: 10.244.2.8:9376</text>
+<line x1="438" y1="514" x2="278" y2="514" stroke="#475569" stroke-width="1.9" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+<rect x="295.6" y="526.0" width="124.7" height="18" rx="6" fill="#E2E8F0"/>
+<text x="358" y="538.384" font-family="Menlo, Courier New, monospace" font-size="9.4" font-weight="600" fill="#334155" text-anchor="middle">Src: 10.96.0.100:80</text>
+<text x="600" y="581" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="middle">Reverse-DNAT (un-DNAT) ensures the client receives replies from the ClusterIP, never exposing ephemeral Pod IPs.</text>
+<text x="40" y="622" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">Key detail:</text>
+<text x="110" y="622" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">DNAT selects a backend when a connection starts; all subsequent packets in that TCP connection follow the cached conntrack entry.</text>
+</svg>
