@@ -1,0 +1,110 @@
+/* Article pages (_layouts/post.html). Uses the variables from style.css. */
+.post { padding-top: 110px; padding-bottom: 96px; }
+
+.post-head { max-width: 860px; margin: 0 auto 64px; text-align: center; }
+.post-head h1 {
+  font-size: clamp(36px, 5.6vw, 64px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.post-head .lead { margin-top: 20px; }
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* Reading column */
+.post-body { max-width: 720px; margin: 0 auto; font-size: 18px; line-height: 1.7; overflow-wrap: break-word; }
+.post-body > * + * { margin-top: 1.2em; }
+.post-body h2, .post-body h3 {
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  scroll-margin-top: 96px;
+}
+.post-body h2 { font-size: clamp(27px, 3.4vw, 34px); margin-top: 2.1em; }
+.post-body h3 { font-size: 23px; margin-top: 1.8em; color: var(--fern); }
+.post-body h2 + *, .post-body h3 + * { margin-top: 0.7em; }
+.post-body a { color: var(--fern); text-decoration: underline; text-underline-offset: 3px; }
+.post-body a:hover { color: var(--olive-dark); }
+.post-body ul, .post-body ol { padding-left: 1.4em; }
+.post-body li + li { margin-top: 0.35em; }
+.post-body li::marker { color: var(--olive); }
+.post-body blockquote {
+  padding: 16px 22px;
+  background: var(--surface-2);
+  border-radius: 14px;
+  color: var(--text-2);
+}
+
+/* Diagrams run wider than the text so their labels stay readable */
+.post-body img {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1040px, 100vw - 56px);
+  max-width: none;
+  height: auto;
+  margin: 2.2em 0;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* Code */
+.post-body code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; }
+.post-body :not(pre) > code {
+  padding: 0.15em 0.4em;
+  background: #e6ead3;
+  color: var(--olive-dark);
+  border-radius: 6px;
+}
+.post-body pre {
+  padding: 20px 24px;
+  overflow-x: auto;
+  background: #16241a;
+  color: #e8eedb;
+  border-radius: 16px;
+  line-height: 1.6;
+}
+.post-body pre code { font-size: 14.5px; }
+.post-body .highlight .c, .post-body .highlight .c1 { color: #94a58a; }
+.post-body .highlight .na, .post-body .highlight .nt { color: #b8d45a; }
+.post-body .highlight .s, .post-body .highlight .s1, .post-body .highlight .s2 { color: #f0b968; }
+.post-body .highlight .m, .post-body .highlight .mi, .post-body .highlight .nv { color: #8fd0a3; }
+
+/* Tables scroll sideways on narrow screens */
+.post-body table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.post-body th, .post-body td { padding: 12px 18px; text-align: left; vertical-align: top; }
+.post-body th { background: var(--surface-2); font-weight: 600; }
+.post-body tbody tr + tr td { border-top: 1px solid var(--border); }
+
+.post-end { max-width: 720px; margin: 56px auto 0; padding-top: 24px; border-top: 1px solid var(--border); }
+
+@media (max-width: 640px) {
+  .leaf { opacity: 0.25; } /* keep the title and meta readable */
+  .post { padding-top: 72px; }
+  .post-head { margin-bottom: 44px; }
+  .post-body { font-size: 17px; }
+  .post-body img { width: 100%; border-radius: 10px; }
+  .post-body pre { padding: 16px; }
+}

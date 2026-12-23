@@ -1,4 +1,13 @@
-# Kubernetes Networking 101 (Part 1): From Linux Namespaces to Services and DNS
+---
+layout: post
+title: "Kubernetes Networking 101 (Part 1)"
+subtitle: "From Linux Namespaces to Services and DNS"
+description: "Follow a packet through Kubernetes networking, from Linux namespaces to Services and DNS."
+date: 2026-12-23
+topic: k8s-llm-serving
+topic_label: "K8s LLM Serving"
+---
+
 
 Kubernetes networking confused me for a while.
 
