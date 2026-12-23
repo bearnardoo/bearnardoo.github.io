@@ -18,6 +18,7 @@ A Pod gets an IP. A Service has another IP. DNS resolves the Service name. There
 And somehow a request makes it from one container to another.
 
 The key thing I eventually realized was that Kubernetes isn't replacing Linux networking. Most of the packet handling still happens in the Linux kernel. Kubernetes and its networking components configure the underlying mechanisms and keep them in sync with the cluster state.
+{: .key}
 
 Once I stopped thinking of Kubernetes networking as one big system, it became much easier to understand. You can follow the packet, look at the routing and forwarding decisions along the way, and see which component is responsible for each step.
 
@@ -34,16 +35,18 @@ On a normal Linux host, two processes trying to bind the same address and port w
 Kubernetes runs many workloads on the same node. Those workloads need their own networking resources without forcing every application to use a different port.
 
 Linux network namespaces provide that isolation.
+{: .key}
 
 ### Network namespaces
 
 A network namespace gives a process its own network stack, including:
 
-- Interfaces
-- IP addresses
-- Routing tables
-- Loopback interface
-- Network sockets and port space
+- {:.i-plug} Interfaces
+- {:.i-pin} IP addresses
+- {:.i-route} Routing tables
+- {:.i-loop} Loopback interface
+- {:.i-socket} Network sockets and port space
+{: .icons}
 
 ![Two separate network namespaces on the same Linux node](images/07-two-network-namespaces.png)
 
@@ -69,6 +72,7 @@ The result might look like this:
 ![Kubernetes Linux networking architecture showing host network namespace, cni0 bridge, veth pairs, two Pod network namespaces, and host eth0](images/01-linux-namespaces-veth.png)
 
 The Pod has its own network stack, but the node provides the connection to the rest of the network.
+{: .key}
 
 If you've ever run `ip addr` on a Kubernetes node and wondered where all those veth interfaces came from, here's a simplified example.
 
@@ -232,21 +236,24 @@ Service forwarding can be implemented in different ways. The main differences ar
 
 It also supports scheduling algorithms such as:
 
-- Round Robin
-- Least Connections
-- Weighted Round Robin
+- {:.i-loop} Round Robin
+- {:.i-bars} Least Connections
+- {:.i-scale} Weighted Round Robin
+{: .icons}
 
 ### eBPF
 
 Some modern networking implementations use eBPF for Service traffic. Instead of processing a large collection of traditional iptables rules, the datapath can perform lookups directly in kernel data structures. Depending on the CNI configuration, it can handle:
 
-- Service load balancing
-- Pod routing
-- NetworkPolicy enforcement
-- Connection tracking
-- Some host networking and external traffic handling
+- {:.i-split} Service load balancing
+- {:.i-route} Pod routing
+- {:.i-shield} NetworkPolicy enforcement
+- {:.i-link} Connection tracking
+- {:.i-globe} Some host networking and external traffic handling
+{: .icons}
 
 If the CNI implements Service load balancing itself, kube-proxy may not be needed.
+{: .key}
 
 ## Getting traffic into the cluster
 
