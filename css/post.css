@@ -126,7 +126,7 @@
 .post-body th { background: var(--surface-2); font-weight: 600; }
 .post-body tbody tr + tr td { border-top: 1px solid var(--line); }
 
-.post-end { max-width: 960px; margin: 56px auto 0; padding-top: 24px; border-top: 1px solid var(--border); }
+.post-end { max-width: 920px; margin: 56px auto 0; padding-top: 24px; border-top: 1px solid var(--border); }
 
 @media (max-width: 640px) {
   .leaf { opacity: 0.25; } /* keep the title and meta readable */
