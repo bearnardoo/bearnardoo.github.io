@@ -1,0 +1,105 @@
+/* Motion layer: page transitions, drifting leaves, tilt, contact page.
+   style.css switches animations off for prefers-reduced-motion. */
+
+/* ---------- Page transitions ---------- */
+/* Plain cross-fade: opacity only, so it stays smooth in every browser.
+   Browsers without cross-document view transitions just navigate normally. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.35s; }
+
+/* ---------- Leaves ---------- */
+.leaves-back, .leaves-front {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.leaves-back { z-index: 1; }
+.leaves-front { z-index: 50; }
+
+.leaf {
+  translate: calc(var(--mx, 0) * var(--lean, 40px)) calc(var(--my, 0) * var(--lean, 40px));
+  transition: translate 0.7s var(--ease);
+}
+.l2 { --lean: -60px; }
+.l3 { --lean: 70px; }
+.l4 { --lean: -30px; }
+
+/* ---------- Headline ---------- */
+.rise { display: inline-block; animation: rise 0.9s var(--ease) calc(var(--i) * 90ms) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.7em) rotate(5deg) scale(0.92); filter: blur(10px); }
+}
+.display em {
+  background-image: linear-gradient(90deg, var(--olive), var(--fern), var(--mango), var(--fern), var(--olive));
+  background-size: 200% 100%;
+  padding-bottom: 0.08em; /* keeps descenders inside the gradient */
+  animation: flow 9s linear infinite;
+}
+.display em.rise { animation: rise 0.9s var(--ease) calc(var(--i) * 90ms) both, flow 9s linear infinite; }
+@keyframes flow { to { background-position: -200% 0; } }
+
+/* ---------- Cards ---------- */
+.tilt { position: relative; }
+.tilt.is-visible:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px);
+  transition-duration: 0.25s;
+  transition-delay: 0s !important; /* reveal sets an inline delay */
+  box-shadow: var(--shadow-hover);
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 50%), rgba(184, 212, 90, 0.16), transparent 70%);
+}
+.tilt:hover::after { opacity: 1; }
+
+.btn { transition: transform 0.3s var(--ease), translate 0.35s var(--ease), box-shadow 0.3s var(--ease), background 0.2s; }
+
+/* ---------- Reading progress (posts) ---------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  z-index: 20;
+  background: linear-gradient(90deg, var(--fern), var(--lime), var(--mango));
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+
+/* ---------- Contact page ---------- */
+.contact-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; }
+.tile--mail { background: linear-gradient(135deg, #1f5131, #2e6b3f 60%, #556b1f); border: 0; color: #fff; }
+.tile--mail p { color: #dfe9cf; }
+.mail-address {
+  display: block;
+  margin: 26px 0 30px;
+  font-size: clamp(16px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.mail-address:hover { color: var(--lime); }
+.mail-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.tile--mail .btn--ghost { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.tile--mail .btn--ghost:hover { background: rgba(255, 255, 255, 0.24); }
+.tile--mail :focus-visible { outline-color: #fff; }
+
+@media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .nav { padding-left: 14px; }
+  .nav-links { gap: 0; font-size: 14px; }
+  .nav-links a { padding: 8px 10px; }
+  .logo { font-size: 0; gap: 0; } /* icon only: four links need the room */
+  .logo svg { width: 24px; height: 24px; }
+}

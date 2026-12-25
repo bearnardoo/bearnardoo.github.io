@@ -1,0 +1,104 @@
+/* Home hero: a dark panel with a plant whose leaves are the blog topics. */
+.habitat {
+  position: relative;
+  min-height: min(1000px, 100vh);
+  margin: -72px 0 90px; /* slides up behind the floating nav */
+  /* full width; on very wide screens the content stops growing at 1560px */
+  padding: 110px max(5vw, (100% - 1560px) / 2) 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  overflow: hidden;
+}
+/* Glow behind the tree; the mask fades it into the page and keeps the dot grid visible */
+.habitat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(50% 62% at 74% 52%, #28603a 0%, transparent 100%);
+  mask-image: linear-gradient(#000 70%, transparent);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+}
+.habitat :focus-visible { outline-color: var(--lime); }
+
+.habitat .display { font-size: clamp(46px, 6.4vw, 100px); line-height: 0.98; color: inherit; }
+.habitat .display em { background: none; color: var(--lime); text-wrap: balance; }
+.habitat .display em.rise { animation: rise 0.9s var(--ease) calc(var(--i) * 90ms) both; }
+.habitat .lead { margin: 28px 0 0; max-width: 430px; color: #c3cdb5; }
+.habitat .btn { margin-top: 36px; }
+
+.latest { display: block; width: fit-content; margin-top: 56px; color: #c3cdb5; font-size: 15px; }
+.latest strong { display: block; margin-top: 2px; font-size: 18px; font-weight: 600; color: #f1f0e0; }
+.latest:hover strong { color: var(--lime); }
+
+/* ---------- Plant ---------- */
+.plant { display: block; width: 100%; max-width: 680px; max-height: 720px; margin: 0 auto; overflow: visible; }
+.plant a { cursor: pointer; }
+.plant .branch {
+  fill: url(#bark);
+  pointer-events: none;
+  animation: grow 1.8s var(--ease) calc(var(--n) * 0.12s) both;
+}
+@keyframes grow { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* Leaves: three greens, dark at the back to light at the front */
+.plant .g1 { fill: #2c6d3c; }
+.plant .g2 { fill: #3d8648; }
+.plant .g3 { fill: #57a052; }
+.plant .twigs { pointer-events: none; animation: twigs 1s var(--ease) calc(0.9s + var(--n) * 0.12s) both; }
+@keyframes twigs { from { opacity: 0; } }
+.plant .foliage { transition: filter 0.3s; }
+.plant a:hover .foliage, .plant a:focus-visible .foliage { filter: brightness(1.3); }
+
+.plant .pulse {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+  stroke: #eaffa8;
+  stroke-width: 5;
+  stroke-dasharray: 0.025 2;
+  opacity: 0;
+  animation: pulse 3.6s cubic-bezier(0.4, 0, 0.7, 1) calc(2s + var(--n) * 0.55s) infinite;
+}
+@keyframes pulse {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  8%, 60% { opacity: 1; }
+  70%, 100% { stroke-dashoffset: -0.97; opacity: 0; }
+}
+
+.plant .unfurl { animation: unfurl 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) calc(1s + var(--n) * 0.12s) both; }
+@keyframes unfurl { from { transform: scale(0) rotate(-50deg); } }
+.plant .sway { animation: sway 5s ease-in-out calc(var(--n) * -0.9s) infinite alternate; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.plant .icon { --cut: #0f1c12; color: var(--c); transition: color 0.3s; }
+.plant .hit { fill: transparent; }
+.plant text {
+  fill: #eceedd;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+  /* faint dark outline behind the letters, so names stay readable over leaves */
+  paint-order: stroke;
+  stroke: rgba(15, 28, 18, 0.55);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  transition: fill 0.3s;
+}
+.plant .count { fill: #f0b968; font-size: 19px; }
+
+.plant a:hover .icon, .plant a:focus-visible .icon { color: #d6f27c; }
+.plant a:hover .name, .plant a:focus-visible .name { fill: #d6f27c; }
+
+/* Wind turbine in the prediction & optimization icon */
+.rotor { animation: rotor 7s linear infinite; }
+@keyframes rotor { to { transform: rotate(360deg); } }
+
+@media (max-width: 960px) {
+  .habitat { grid-template-columns: 1fr; padding: 130px 24px 0; gap: 40px; }
+  .latest { margin-top: 36px; }
+  .plant text { font-size: 27px; }
+  .plant .count { font-size: 22px; }
+}

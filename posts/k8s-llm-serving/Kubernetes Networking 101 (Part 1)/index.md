@@ -18,6 +18,7 @@ A Pod gets an IP. A Service has another IP. DNS resolves the Service name. There
 And somehow a request makes it from one container to another.
 
 The key thing I eventually realized was that Kubernetes isn't replacing Linux networking. Most of the packet handling still happens in the Linux kernel. Kubernetes and its networking components configure the underlying mechanisms and keep them in sync with the cluster state.
+{: .key}
 
 Once I stopped thinking of Kubernetes networking as one big system, it became much easier to understand. You can follow the packet, look at the routing and forwarding decisions along the way, and see which component is responsible for each step.
 
@@ -34,16 +35,18 @@ On a normal Linux host, two processes trying to bind the same address and port w
 Typicallt we run many workloads on the same k8s node. Those workloads need their own networking resources without forcing every application to use a different port.
 
 Linux network namespaces provide that isolation.
+{: .key}
 
 ### Network namespaces
 
 A network namespace gives a process its own network stack, including:
 
-- Interfaces
-- IP addresses
-- Routing tables
-- Loopback interface
-- Network sockets and port space
+- {:.i-plug} Interfaces
+- {:.i-pin} IP addresses
+- {:.i-route} Routing tables
+- {:.i-loop} Loopback interface
+- {:.i-socket} Network sockets and port space
+{: .icons}
 
 ![Two separate network namespaces on the same Linux node](images/07-two-network-namespaces.png)
 
@@ -67,6 +70,7 @@ Creating a network namespace gives us isolation, but it doesn't connect the Pod 
 ![Kubernetes Linux networking architecture showing host network namespace, cni0 bridge, veth pairs, two Pod network namespaces, and host eth0](images/01-linux-namespaces-veth.png)
 
 The Pod has its own network stack, but the node provides the connection to the rest of the network.
+{: .key}
 
 If you've ever run `ip addr` on a Kubernetes node and wondered where all those veth interfaces came from, here's a simplified example.
 
@@ -132,7 +136,7 @@ The packet starts with the destination set to `10.244.2.5`. Inside Pod A, Linux 
 
 ### Overlay networking
 
-An overlay wraps the original Pod packet inside another packet. The inner packet still has the Pod addresses: `10.244.1.5 -> 10.244.2.5` The outer packet uses the node addresses: `192.168.1.10 -> 192.168.1.20`. The physical network only needs to know how to route traffic between the nodes.
+An overlay wraps the original Pod packet inside another packet. The inner packet still has the Pod addresses: `10.244.1.5 -> 10.244.2.5`. The outer packet uses the node addresses: `192.168.1.10 -> 192.168.1.20`. The physical network only needs to know how to route traffic between the nodes.
 
 ![Kubernetes overlay networking diagram showing an inner Pod IP packet encapsulated inside an outer Node IP packet and decapsulated on Node 2](images/02a-vxlan-overlay.png)
 
@@ -150,7 +154,7 @@ The network needs routes telling it where those Pod CIDRs live. For example:
 
 Node 1 advertises: `10.244.1.0/24`, Node 2 advertises: `10.244.2.0/24`.
 
-`BGP` (Border Gateway Protocol), can exchange those routes between nodes and physical routers
+`BGP` (Border Gateway Protocol), can exchange those routes between nodes and physical routers.
 
 ![Kubernetes BGP direct routing diagram showing nodes advertising Pod CIDR routes to a router with no encapsulation](images/02b-bgp-direct-routing.png)
 
@@ -230,21 +234,24 @@ Service forwarding can be implemented in different ways. The main differences ar
 
 It also supports scheduling algorithms such as:
 
-- Round Robin
-- Least Connections
-- Weighted Round Robin
+- {:.i-loop} Round Robin
+- {:.i-bars} Least Connections
+- {:.i-scale} Weighted Round Robin
+{: .icons}
 
 ### eBPF
 
 Some modern networking implementations use eBPF for Service traffic. Instead of processing a large collection of traditional iptables rules, the datapath can perform lookups directly in kernel data structures. Depending on the CNI configuration, it can handle:
 
-- Service load balancing
-- Pod routing
-- NetworkPolicy enforcement
-- Connection tracking
-- Some host networking and external traffic handling
+- {:.i-split} Service load balancing
+- {:.i-route} Pod routing
+- {:.i-shield} NetworkPolicy enforcement
+- {:.i-link} Connection tracking
+- {:.i-globe} Some host networking and external traffic handling
+{: .icons}
 
 If the CNI implements Service load balancing itself, kube-proxy may not be needed.
+{: .key}
 
 ## Getting traffic into the cluster
 
@@ -252,7 +259,11 @@ If the CNI implements Service load balancing itself, kube-proxy may not be neede
 
 ### NodePort
 
+<<<<<<< HEAD
 `NodePort` exposes a Service on a static port across the nodes. A client can connect to: `192.168.1.10:30080` The networking implementation forwards traffic toward the Service's backend Pods. The Service still has a `ClusterIP` underneath.
+=======
+NodePort exposes a Service on a static port across the nodes. A client can connect to: `192.168.1.10:30080`. The networking implementation forwards traffic toward the Service's backend Pods. The Service still has a `ClusterIP` underneath.
+>>>>>>> 52e02d5d874505a50a3bdeff4ea582f94576a871
 
 NodePort is useful for simple external access or when another load balancer is already in front of the cluster.
 
@@ -288,7 +299,7 @@ search default.svc.cluster.local svc.cluster.local cluster.local
 options ndots:5
 ```
 
-This tells the resolver where to send DNS requests and which search suffixes to try. If the Pod is in the `default` namespace, a lookup for: `my-backend` can be expanded to: `my-backend.default.svc.cluster.local` The resolver doesn't necessarily send only one query. Depending on the name and resolver configuration, it can try several variations.
+This tells the resolver where to send DNS requests and which search suffixes to try. If the Pod is in the `default` namespace, a lookup for: `my-backend` can be expanded to: `my-backend.default.svc.cluster.local`. The resolver doesn't necessarily send only one query. Depending on the name and resolver configuration, it can try several variations.
 
 ### ndots:5 is worth knowing about
 
@@ -299,6 +310,7 @@ options ndots:5
 ```
 
 the resolver treats names with fewer than five dots as candidates for search-suffix expansion. For example, if an application looks up: `api.example.com` the resolver may first try:
+
 1. `api.example.com.default.svc.cluster.local`
 2. `api.example.com.svc.cluster.local`
 3. `api.example.com.cluster.local`
