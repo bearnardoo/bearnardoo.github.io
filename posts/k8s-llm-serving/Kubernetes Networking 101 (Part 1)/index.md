@@ -31,7 +31,7 @@ Let's start with a Linux node. The host has its own network namespace, containin
 
 On a normal Linux host, two processes trying to bind the same address and port will usually conflict.
 
-Kubernetes runs many workloads on the same node. Those workloads need their own networking resources without forcing every application to use a different port.
+Typicallt we run many workloads on the same k8s node. Those workloads need their own networking resources without forcing every application to use a different port.
 
 Linux network namespaces provide that isolation.
 
@@ -51,11 +51,11 @@ Two namespaces can both have an interface called `eth0`. They can even use the s
 
 Kubernetes normally gives a Pod one network namespace shared by all its containers. That's why an application container and a sidecar can communicate through `localhost:8080` without going through another network interface.
 
-It also means containers in the same Pod can't independently bind the same port on the same address. They're sharing the same network stack. Two different Pods, on the other hand, can both listen on port 8080.
+It also means containers in the same Pod can't independently bind the same port on the same address. They're sharing the same network stack. On the other hand, two different pods can both listen on port 8080.
 
 ### How the Pod gets connected
 
-Creating a network namespace gives us isolation, but it doesn't connect the Pod to the node or assign it an IP address. The networking still needs to be configured. In a common veth-based setup, the process looks roughly like this:
+Creating a network namespace gives us isolation, but it doesn't connect the Pod to the node or assign it an IP address. The networking still needs to be configured. In a common `veth-based` setup, the process looks roughly like this:
 
 1. The container runtime creates or prepares the Pod network namespace.
 2. The CNI plugin creates a veth pair.
@@ -63,8 +63,6 @@ Creating a network namespace gives us isolation, but it doesn't connect the Pod 
 4. The interface inside the Pod is configured as `eth0`.
 5. The host-side interface gets connected to a bridge or another networking path.
 6. The Pod receives an IP address and routing configuration.
-
-The result might look like this:
 
 ![Kubernetes Linux networking architecture showing host network namespace, cni0 bridge, veth pairs, two Pod network namespaces, and host eth0](images/01-linux-namespaces-veth.png)
 
@@ -87,22 +85,22 @@ default via 192.168.1.1 dev eth0
 10.244.2.0/24 via 10.244.2.0 dev flannel.1 onlink
 
 # Inside the Pod (Pod network namespace)
-$ ip addr show
+$ kubectl exec -n <ns> <name> -- ip addr show
 1: lo: <LOOPBACK,UP,LOWER_UP>
     inet 127.0.0.1/8 scope host lo
 2: eth0@if9: <BROADCAST,MULTICAST,UP,LOWER_UP>
     inet 10.244.1.5/24 brd 10.244.1.255 scope global eth0
 
-$ ip route
+$ kubectl exec -n <ns> <name> ip route
 default via 10.244.1.1 dev eth0
 10.244.1.0/24 dev eth0 proto kernel scope link src 10.244.1.5
 ```
 
-The host has its own `eth0`, the `cni0` bridge, and the host end of the veth pair. Inside the Pod, we see `lo` and its own `eth0`. Notice the `@if9` on the Pod interface. It refers to interface index 9 on the other side of the veth pair, which in this example is `veth4a2b8c1d` on the host. Once you recognize the veth pair, the output starts to make sense.
+The host has its own `eth0`, the `cni0` bridge, and the host end of the veth pair. Inside the Pod, we see `lo` and its own `eth0`. Notice the `@if9` on the Pod interface. It refers to interface index 9 on the other side of the veth pair, which in this example is `veth4a2b8c1d` on the host.
 
 ## Why do some Kubernetes Pods use hostNetwork?
 
-Not every Pod gets its own network namespace. Some system components, including certain kube-proxy and CNI agent deployments, run with `hostNetwork: true`. In that case, the Pod uses the node's network namespace. It sees the host's network interfaces and IP addresses, and any ports it binds belong to the host network stack. This is useful for components that need to interact directly with host networking or be reachable through the node's IP.
+Not every Pod gets its own network namespace. Some system components, including certain `kube-proxy` and CNI agent deployments, run with `hostNetwork: true`. In that case, the Pod uses the node's network namespace so it sees the host's network interfaces and IP addresses, and any ports it binds belong to the host network stack. This is useful for components that need to interact directly with host networking or be reachable through the node's IP.
 
 One detail worth keeping in mind: `hostNetwork: true` doesn't automatically give a process permission to configure the host's networking. Network namespaces isolate networking resources. Capabilities and other permissions determine what a process can do with them. A process using the host network namespace still needs the appropriate privileges to modify interfaces, routes, or firewall rules.
 
@@ -122,7 +120,7 @@ The overall Pod network is `10.244.0.0/16`. Each node gets a smaller range from 
 
 A Pod on Node 1 might receive `10.244.1.5`. A Pod on Node 2 might receive `10.244.2.5`.
 
-The cluster needs a way to know which node owns each Pod range and how to reach it. Kubernetes expects Pods to communicate across nodes without application-level NAT hiding every Pod behind a node IP. The CNI implementation is responsible for providing that connectivity.
+The cluster needs a way to know which node owns each Pod range and how to reach it. Kubernetes expects Pods to communicate across nodes without application-level `NAT` hiding every Pod behind a node IP. The CNI implementation is responsible for providing that connectivity.
 
 ## The packet has to leave one node and reach another
 
@@ -208,7 +206,7 @@ On a typical Linux cluster using `kube-proxy` in iptables mode, the flow looks r
 4. A backend Pod is selected.
 5. `DNAT` changes the destination to the backend IP and port.
 6. The packet is routed toward that Pod.
-7. Conntrack remembers the translation so the reply can be handled correctly.
+7. `Conntrack` remembers the translation so the reply can be handled correctly.
 
 The destination might change from: `10.96.0.100:80` to: `10.244.2.8:9376`.
 
@@ -224,7 +222,7 @@ Service forwarding can be implemented in different ways. The main differences ar
 
 ### iptables mode
 
-`iptables` is the traditional `kube-proxy` implementation on Linux. `kube-proxy` watches Service and EndpointSlice changes and programs Netfilter rules on the nodes. For locally generated traffic, packets can pass through `nat/OUTPUT`. Traffic arriving from outside the node commonly passes through `nat/PREROUTING`. The rules identify the Service IP and port, choose a backend, and apply DNAT. As the number of Services and endpoints grows, kube-proxy has more rules to manage. Updates can become expensive, and packet matching can involve traversing multiple rules. For backend selection, kube-proxy traditionally uses a sequence of probabilistic rules to distribute new connections among endpoints.
+`iptables` is the traditional `kube-proxy` implementation on Linux. `kube-proxy` watches Service and EndpointSlice changes and programs Netfilter rules on the nodes. The rules identify the Service IP and port, choose a backend, and apply DNAT. As the number of Services and endpoints grows, kube-proxy has more rules to manage. Updates can become expensive, and packet matching can involve traversing multiple rules. For backend selection, kube-proxy traditionally uses a sequence of probabilistic rules to distribute new connections among endpoints.
 
 ### IPVS
 
@@ -250,11 +248,11 @@ If the CNI implements Service load balancing itself, kube-proxy may not be neede
 
 ## Getting traffic into the cluster
 
-ClusterIP is the default Service type. It's designed for traffic inside the cluster. If external clients need to reach an application, Kubernetes has other Service types.
+`ClusterIP` is the default Service type. It's designed for traffic inside the cluster. If external clients need to reach an application, Kubernetes has other Service types.
 
 ### NodePort
 
-NodePort exposes a Service on a static port across the nodes. A client can connect to: `192.168.1.10:30080` The networking implementation forwards traffic toward the Service's backend Pods. The Service still has a `ClusterIP` underneath.
+`NodePort` exposes a Service on a static port across the nodes. A client can connect to: `192.168.1.10:30080` The networking implementation forwards traffic toward the Service's backend Pods. The Service still has a `ClusterIP` underneath.
 
 NodePort is useful for simple external access or when another load balancer is already in front of the cluster.
 
@@ -262,7 +260,7 @@ NodePort is useful for simple external access or when another load balancer is a
 
 ### LoadBalancer
 
-LoadBalancer builds on top of the Service abstraction and asks the infrastructure provider or a supported load-balancer implementation to provision an external load balancer. Examples include a cloud controller in a cloud environment.
+`LoadBalancer` builds on top of the Service abstraction and asks the infrastructure provider (e.g. cloud provider) or a supported load-balancer implementation to provision an external load balancer.
 
 For both NodePort and LoadBalancer, `externalTrafficPolicy: Cluster` is the default. It allows a node to forward incoming traffic to a Pod on another node, potentially adding another hop and applying SNAT. Setting `externalTrafficPolicy: Local` keeps traffic on the receiving node and preserves the client IP, but only local endpoints can receive that traffic.
 
