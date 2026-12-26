@@ -32,7 +32,7 @@ Let's start with a Linux node. The host has its own network namespace, containin
 
 On a normal Linux host, two processes trying to bind the same address and port will usually conflict.
 
-Typicallt we run many workloads on the same k8s node. Those workloads need their own networking resources without forcing every application to use a different port.
+Typically, we run many workloads on the same Kubernetes node. Those workloads need their own networking resources without forcing every application to use a different port.
 
 Linux network namespaces provide that isolation.
 {: .key}
@@ -54,7 +54,7 @@ Two namespaces can both have an interface called `eth0`. They can even use the s
 
 Kubernetes normally gives a Pod one network namespace shared by all its containers. That's why an application container and a sidecar can communicate through `localhost:8080` without going through another network interface.
 
-It also means containers in the same Pod can't independently bind the same port on the same address. They're sharing the same network stack. On the other hand, two different pods can both listen on port 8080.
+It also means containers in the same Pod can't independently bind the same port on the same address. They're sharing the same network stack. On the other hand, two different Pods can both listen on port 8080.
 
 ### How the Pod gets connected
 
@@ -154,7 +154,7 @@ The network needs routes telling it where those Pod CIDRs live. For example:
 
 Node 1 advertises: `10.244.1.0/24`, Node 2 advertises: `10.244.2.0/24`.
 
-`BGP` (Border Gateway Protocol), can exchange those routes between nodes and physical routers.
+`BGP` (Border Gateway Protocol) can exchange those routes between nodes and physical routers.
 
 ![Kubernetes BGP direct routing diagram showing nodes advertising Pod CIDR routes to a router with no encapsulation](images/02b-bgp-direct-routing.png)
 
@@ -168,7 +168,7 @@ One common solution is `SNAT`. The packet leaves Node 1 with its source rewritte
 
 ## Services: the Pod IP problem
 
-Pod IPs are ephemeral (are not stable). A Pod might get a new address when it's recreated. During a rollout or autoscaling event, the number of Pods behind an application can change constantly. Having every client keep track of those addresses would be a mess. A Kubernetes Service gives a group of Pods a stable virtual IP and a name clients can use. For example:
+Pod IPs are ephemeral (not stable). A Pod might get a new address when it's recreated. During a rollout or autoscaling event, the number of Pods behind an application can change constantly. Having every client keep track of those addresses would be a mess. A Kubernetes Service gives a group of Pods a stable virtual IP and a name clients can use. For example:
 
 ```yaml
 apiVersion: v1
@@ -230,7 +230,7 @@ Service forwarding can be implemented in different ways. The main differences ar
 
 ### IPVS
 
-`IPVS` (IP Virtual Server) is a Layer 4 load balancer implemented in the Linux kernel. Instead of relying entirely on long chains of iptables rules, it maintains virtual service, connection, and real-server structures using kernel data structures designed for efficient lookup O(1) lookup.
+`IPVS` (IP Virtual Server) is a Layer 4 load balancer implemented in the Linux kernel. Instead of relying entirely on long chains of iptables rules, it maintains virtual service, connection, and real-server structures using kernel data structures designed for efficient O(1) lookup.
 
 It also supports scheduling algorithms such as:
 
@@ -259,11 +259,7 @@ If the CNI implements Service load balancing itself, kube-proxy may not be neede
 
 ### NodePort
 
-<<<<<<< HEAD
-`NodePort` exposes a Service on a static port across the nodes. A client can connect to: `192.168.1.10:30080` The networking implementation forwards traffic toward the Service's backend Pods. The Service still has a `ClusterIP` underneath.
-=======
-NodePort exposes a Service on a static port across the nodes. A client can connect to: `192.168.1.10:30080`. The networking implementation forwards traffic toward the Service's backend Pods. The Service still has a `ClusterIP` underneath.
->>>>>>> 52e02d5d874505a50a3bdeff4ea582f94576a871
+`NodePort` exposes a Service on a static port across the nodes. A client can connect to: `192.168.1.10:30080`. The networking implementation forwards traffic toward the Service's backend Pods. The Service still has a `ClusterIP` underneath.
 
 NodePort is useful for simple external access or when another load balancer is already in front of the cluster.
 
@@ -309,7 +305,7 @@ This setting catches people off guard. With:
 options ndots:5
 ```
 
-the resolver treats names with fewer than five dots as candidates for search-suffix expansion. For example, if an application looks up: `api.example.com` the resolver may first try:
+the resolver treats names with fewer than five dots as candidates for search-suffix expansion. For example, if an application looks up `api.example.com`, the resolver may first try:
 
 1. `api.example.com.default.svc.cluster.local`
 2. `api.example.com.svc.cluster.local`

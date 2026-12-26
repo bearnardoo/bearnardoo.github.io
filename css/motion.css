@@ -83,7 +83,7 @@
 .mail-address {
   display: block;
   margin: 26px 0 30px;
-  font-size: clamp(16px, 3vw, 34px);
+  font-size: clamp(13.5px, 2.55vw, 29px);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.2;
@@ -98,7 +98,7 @@
 @media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
   .nav { padding-left: 14px; }
-  .nav-links { gap: 0; font-size: 14px; }
+  .nav-links { gap: 0; font-size: 12px; }
   .nav-links a { padding: 8px 10px; }
   .logo { font-size: 0; gap: 0; } /* icon only: four links need the room */
   .logo svg { width: 24px; height: 24px; }

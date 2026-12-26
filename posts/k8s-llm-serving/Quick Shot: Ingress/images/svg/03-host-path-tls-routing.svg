@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+  <defs>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="40" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">FIGURE 3 · ROUTING TABLE</text>
+  <text x="40" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">TLS Termination and Host/Path Matching in Action</text>
+  <text x="40" y="81" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B">Incoming HTTPS requests are decrypted at the controller, then matched by Host header and pathType.</text>
+  <line x1="40" y1="96" x2="1160" y2="96" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Incoming requests -->
+  <rect x="40" y="146" width="270" height="90" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="58" y="172" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">REQUEST A (HTTPS)</text>
+  <text x="58" y="196" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="700" fill="#0F172A">api.example.com/v1/chat</text>
+  <text x="58" y="216" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#1D4ED8">Matches Prefix /v1</text>
+
+  <rect x="40" y="280" width="270" height="90" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="58" y="306" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">REQUEST B (HTTPS)</text>
+  <text x="58" y="330" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="700" fill="#0F172A">api.example.com/healthz</text>
+  <text x="58" y="350" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#0F766E">Matches Exact /healthz</text>
+
+  <rect x="40" y="414" width="270" height="90" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="58" y="440" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">REQUEST C (HTTPS)</text>
+  <text x="58" y="464" font-family="Menlo, Courier New, monospace" font-size="11.5" font-weight="700" fill="#0F172A">web.example.com/login</text>
+  <text x="58" y="484" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#7C3AED">Matches Prefix /</text>
+
+  <!-- TLS + Router box -->
+  <rect x="374" y="130" width="440" height="456" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="594" y="162" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#5B21B6" text-anchor="middle">INGRESS CONTROLLER (nginx)</text>
+
+  <!-- TLS card -->
+  <rect x="398" y="180" width="392" height="78" rx="9" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <rect x="414" y="194" width="76" height="20" rx="10" fill="#EDE9FE"/>
+  <text x="452" y="207.5" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6D28D9" text-anchor="middle">TLS LAYER</text>
+  <text x="502" y="208" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#0F172A">Secret: example-tls</text>
+  <text x="414" y="238" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Terminates TLS here; backend traffic is plain HTTP (or re-encrypted)</text>
+
+  <!-- Rules -->
+  <rect x="398" y="276" width="392" height="84" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="416" y="300" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#1D4ED8">host: api.example.com</text>
+  <text x="416" y="322" font-family="Menlo, Courier New, monospace" font-size="10.5" fill="#0F172A">path: /v1   pathType: Prefix</text>
+  <text x="416" y="342" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#64748B">Matches /v1, /v1/chat (not /v10)</text>
+
+  <rect x="398" y="376" width="392" height="84" rx="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3"/>
+  <text x="416" y="400" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#0F766E">host: api.example.com</text>
+  <text x="416" y="422" font-family="Menlo, Courier New, monospace" font-size="10.5" fill="#0F172A">path: /healthz   pathType: Exact</text>
+  <text x="416" y="442" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#64748B">Matches /healthz only (not /healthz/)</text>
+
+  <rect x="398" y="476" width="392" height="84" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.3"/>
+  <text x="416" y="500" font-family="Menlo, Courier New, monospace" font-size="11" font-weight="700" fill="#6D28D9">host: web.example.com</text>
+  <text x="416" y="522" font-family="Menlo, Courier New, monospace" font-size="10.5" fill="#0F172A">path: /   pathType: Prefix</text>
+  <text x="416" y="542" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#64748B">Catch-all for web.example.com</text>
+
+  <!-- Backend Services -->
+  <rect x="880" y="276" width="280" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="900" y="306" font-family="Menlo, Courier New, monospace" font-size="12.5" font-weight="700" fill="#1D4ED8">llm-api:8000</text>
+  <text x="900" y="328" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Model serving Pods</text>
+  <text x="900" y="346" font-family="Menlo, Courier New, monospace" font-size="10" fill="#64748B">10.244.2.8:8000</text>
+
+  <rect x="880" y="376" width="280" height="84" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="900" y="406" font-family="Menlo, Courier New, monospace" font-size="12.5" font-weight="700" fill="#0F766E">health-svc:8080</text>
+  <text x="900" y="428" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Health check Pods</text>
+  <text x="900" y="446" font-family="Menlo, Courier New, monospace" font-size="10" fill="#64748B">10.244.1.9:8080</text>
+
+  <rect x="880" y="476" width="280" height="84" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="900" y="506" font-family="Menlo, Courier New, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">frontend:80</text>
+  <text x="900" y="528" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Web UI Pods</text>
+  <text x="900" y="546" font-family="Menlo, Courier New, monospace" font-size="10" fill="#64748B">10.244.1.14:80</text>
+
+  <!-- Arrows -->
+  <line x1="310" y1="191" x2="371" y2="218" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-violet)"/>
+  <line x1="310" y1="325" x2="371" y2="325" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-violet)"/>
+  <line x1="310" y1="459" x2="371" y2="459" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arr-violet)"/>
+
+  <line x1="790" y1="318" x2="877" y2="318" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="790" y1="418" x2="877" y2="418" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="790" y1="518" x2="877" y2="518" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr-violet)"/>
+</svg>

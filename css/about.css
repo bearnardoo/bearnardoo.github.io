@@ -2,7 +2,7 @@
 .intro { padding-top: 130px; padding-bottom: 120px; }
 .statement {
   max-width: 880px;
-  font-size: clamp(36px, 5.4vw, 72px);
+  font-size: clamp(31px, 4.59vw, 61px);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.04em;
@@ -11,7 +11,7 @@
 .intro-notes {
   max-width: 620px;
   margin-top: 40px;
-  font-size: clamp(18px, 1.7vw, 20px);
+  font-size: clamp(15.5px, 1.45vw, 17px);
   line-height: 1.6;
   color: var(--text-2);
 }
@@ -30,8 +30,8 @@
 }
 .layer + .layer { margin-top: -40px; } /* previous color shows in the rounded corners */
 .layer .container { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; position: relative; }
-.layer h2 { font-size: clamp(52px, 8vw, 100px); font-weight: 700; line-height: 0.95; letter-spacing: -0.055em; }
-.layer p { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.5; max-width: 500px; }
+.layer h2 { font-size: clamp(44px, 6.8vw, 85px); font-weight: 700; line-height: 0.95; letter-spacing: -0.055em; }
+.layer p { font-size: clamp(16px, 1.62vw, 19.5px); line-height: 1.5; max-width: 500px; }
 .layer ul { list-style: none; margin-top: 28px; }
 .layer li a {
   display: flex;
@@ -39,7 +39,7 @@
   gap: 16px;
   padding: 16px 0;
   border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 600;
   transition: padding 0.35s var(--ease);
 }

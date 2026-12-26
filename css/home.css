@@ -23,14 +23,14 @@
 }
 .habitat :focus-visible { outline-color: var(--lime); }
 
-.habitat .display { font-size: clamp(46px, 6.4vw, 100px); line-height: 0.98; color: inherit; }
+.habitat .display { font-size: clamp(39px, 5.44vw, 85px); line-height: 0.98; color: inherit; }
 .habitat .display em { background: none; color: var(--lime); text-wrap: balance; }
 .habitat .display em.rise { animation: rise 0.9s var(--ease) calc(var(--i) * 90ms) both; }
 .habitat .lead { margin: 28px 0 0; max-width: 430px; color: #c3cdb5; }
 .habitat .btn { margin-top: 36px; }
 
-.latest { display: block; width: fit-content; margin-top: 56px; color: #c3cdb5; font-size: 15px; }
-.latest strong { display: block; margin-top: 2px; font-size: 18px; font-weight: 600; color: #f1f0e0; }
+.latest { display: block; width: fit-content; margin-top: 56px; color: #c3cdb5; font-size: 13px; }
+.latest strong { display: block; margin-top: 2px; font-size: 15.5px; font-weight: 600; color: #f1f0e0; }
 .latest:hover strong { color: var(--lime); }
 
 /* ---------- Plant ---------- */
@@ -76,7 +76,7 @@
 .plant .hit { fill: transparent; }
 .plant text {
   fill: #eceedd;
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-anchor: middle;
@@ -87,7 +87,7 @@
   stroke-linejoin: round;
   transition: fill 0.3s;
 }
-.plant .count { fill: #f0b968; font-size: 19px; }
+.plant .count { fill: #f0b968; font-size: 16px; }
 
 .plant a:hover .icon, .plant a:focus-visible .icon { color: #d6f27c; }
 .plant a:hover .name, .plant a:focus-visible .name { fill: #d6f27c; }
@@ -99,6 +99,6 @@
 @media (max-width: 960px) {
   .habitat { grid-template-columns: 1fr; padding: 130px 24px 0; gap: 40px; }
   .latest { margin-top: 36px; }
-  .plant text { font-size: 27px; }
-  .plant .count { font-size: 22px; }
+  .plant text { font-size: 23px; }
+  .plant .count { font-size: 19px; }
 }
