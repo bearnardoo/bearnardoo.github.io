@@ -28,6 +28,7 @@
     <!-- Post icons: one per post -->
     <symbol id="post-k8s-networking-1" viewBox="-50 -50 100 100"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="4.5" d="M-31 -4C-29 -18 -25 -24 -19 -27M19 -27C25 -24 29 -18 31 -7M24 -12L31 -5L38 -12"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="4.5" stroke-dasharray="0.1 9" d="M-9 20H10"/><path fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round" d="M-31 3L-19.3 8.6L-16.4 21.3L-24.5 31.5L-37.5 31.5L-45.6 21.3L-42.7 8.6ZM31 3L42.7 8.6L45.6 21.3L37.5 31.5L24.5 31.5L16.4 21.3L19.3 8.6Z"/><rect x="-17" y="-43" width="34" height="25" rx="5" fill="currentColor"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--cut)" stroke-width="3.2"><path d="M-11 -37L0 -28L11 -37"/><path d="M-38 14L-31 10L-24 14V22L-31 26L-38 22ZM-38 14L-31 18L-24 14M-31 18V26M24 14L31 10L38 14V22L31 26L24 22ZM24 14L31 18L38 14M31 18V26"/></g></symbol>
     <symbol id="post-quick-shot-ingress" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-40 0H-14"/><path d="M-14 0C-2 0 0 -22 14 -22H36"/><path d="M-14 0C-2 0 0 22 14 22H36"/><path d="M28 -29L36 -22L28 -15"/><path d="M28 15L36 22L28 29"/></g><rect x="-22" y="-14" width="22" height="28" rx="6" fill="currentColor"/><path d="M-14 -4V4M-8 -4V4" stroke="var(--cut)" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="post-rl-post-training" viewBox="-50 -50 100 100"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="6.5" d="M-28 -6A28 28 0 0 1 24 -16M28 6A28 28 0 0 1 -24 16M16 -24L27 -16L18 -5M-16 24L-27 16L-18 5"/><circle r="11" fill="currentColor"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--cut)" stroke-width="3.2" d="M-4 0L-1 3L5 -3"/></symbol>
   </svg>
   <header class="site-header">
     <nav class="nav">
@@ -47,7 +48,7 @@
         <h1 class="display">ML systems, <em>grown in the wild.</em></h1>
         <p class="lead">Field notes on building and running machine learning systems.</p>
         <a href="blog.html" class="btn">Read the blog</a>
-        <a href="posts/k8s-llm-serving/Quick%20Shot:%20Ingress/" class="latest">Latest post <strong>Quick Shot: Ingress</strong></a>
+        <a href="posts/rl-post-training/RL%20Post-Training%20for%20LLMs/" class="latest">Latest post <strong>RL Post-Training for LLMs (Part 1)</strong></a>
       </div>
       <svg class="plant" viewBox="0 0 640 700" role="group" aria-label="Blog topics">
         <defs>
@@ -110,6 +111,7 @@
           <g transform="translate(326 70)"><g class="unfurl"><g class="sway foliage"><use href="#leaf" class="g1" transform="translate(58 -4) rotate(-8) scale(0.42)"/><use href="#leaf" class="g2" transform="translate(52 22) rotate(22) scale(0.40)"/><use href="#leaf" class="g2" transform="translate(-58 8) rotate(172) scale(0.42)"/><use href="#leaf" class="g1" transform="translate(-56 -14) rotate(202) scale(0.40)"/><use href="#leaf" class="g1" transform="translate(-40 -42) rotate(230) scale(0.42)"/><use href="#leaf" class="g2" transform="translate(-14 -56) rotate(262) scale(0.38)"/><use href="#leaf" class="g1" transform="translate(14 -56) rotate(292) scale(0.38)"/><use href="#leaf" class="g2" transform="translate(40 -42) rotate(320) scale(0.42)"/><use href="#leaf" class="g3" transform="translate(40 12) rotate(12) scale(0.34)"/><use href="#leaf" class="g3" transform="translate(-40 12) rotate(168) scale(0.34)"/><use href="#leaf" class="g3" transform="translate(0 -42) rotate(270) scale(0.34)"/></g></g></g>
           <g transform="translate(326 70)"><g class="unfurl"><g class="sway"><use class="icon" href="#topic-rl-post-training" x="-48" y="-48" width="96" height="96"/></g></g></g>
           <text class="name" x="326" y="142">RL post-training</text>
+          <text class="count" x="326" y="168">1 post</text>
         </a>
       </svg>
     </section>
@@ -174,7 +176,7 @@
       <a href="blog.html#rl-post-training" class="card glass reveal">
         <div class="art art--icon art--mango"><svg><use href="#topic-rl-post-training"/></svg></div>
         <div class="card-body">
-          <div class="card-meta"><span class="tag">07</span><span>Coming soon</span></div>
+          <div class="card-meta"><span class="tag">07</span><span>1 post</span></div>
           <h3 class="card-title">RL Post-Training</h3>
           <p class="card-excerpt">Reinforcement learning for LLMs: reward modeling, verifiable rewards, GRPO/PPO, and alignment trade-offs.</p>
         </div>
@@ -190,6 +192,14 @@
         </div>
       </div>
       <div class="grid-3">
+        <a href="posts/rl-post-training/RL%20Post-Training%20for%20LLMs/" class="card glass reveal" data-category="rl-post-training">
+          <div class="art art--icon art--river"><svg><use href="#post-rl-post-training"/></svg></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag">RL Post-Training</span><span>Dec 27, 2026</span></div>
+            <h3 class="card-title">RL Post-Training for LLMs (Part 1)</h3>
+            <p class="card-excerpt">The theory behind RL in LLMs: sampled trajectories, REINFORCE, TRPO, PPO, DPO, GRPO, PRMs, and RLAIF.</p>
+          </div>
+        </a>
         <a href="posts/k8s-llm-serving/Quick%20Shot:%20Ingress/" class="card glass reveal" data-category="k8s-llm-serving">
           <div class="art art--icon art--mango"><svg><use href="#post-quick-shot-ingress"/></svg></div>
           <div class="card-body">
