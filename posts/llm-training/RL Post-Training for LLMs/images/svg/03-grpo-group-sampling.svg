@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="40" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#1D4ED8">FIGURE 3 · CRITIC-FREE ALIGNMENT</text>
+  <text x="40" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Group Relative Policy Optimization (GRPO)</text>
+  <text x="40" y="81" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B">Sample G completions for one prompt, score them, and normalize rewards within the group—no Critic model needed.</text>
+  <line x1="40" y1="96" x2="1160" y2="96" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Prompt q -->
+  <rect x="40" y="240" width="160" height="120" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="120" y="280" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Prompt q</text>
+  <text x="120" y="302" font-family="Menlo, Courier New, monospace" font-size="11" fill="#1D4ED8" text-anchor="middle">π_θ_old(· | q)</text>
+  <text x="120" y="324" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">Sample G outputs</text>
+
+  <!-- Group outputs -->
+  <rect x="250" y="132" width="220" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="270" y="162" font-family="Menlo, Courier New, monospace" font-size="12" font-weight="700" fill="#1D4ED8">Output o₁</text>
+  <text x="270" y="184" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Correct reasoning + answer</text>
+
+  <rect x="250" y="224" width="220" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="270" y="254" font-family="Menlo, Courier New, monospace" font-size="12" font-weight="700" fill="#1D4ED8">Output o₂</text>
+  <text x="270" y="276" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Wrong final answer</text>
+
+  <rect x="250" y="316" width="220" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="270" y="346" font-family="Menlo, Courier New, monospace" font-size="12" font-weight="700" fill="#1D4ED8">Output o₃</text>
+  <text x="270" y="368" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Correct reasoning + answer</text>
+
+  <rect x="250" y="408" width="220" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="270" y="438" font-family="Menlo, Courier New, monospace" font-size="12" font-weight="700" fill="#1D4ED8">Output o₄</text>
+  <text x="270" y="460" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Hallucinated step</text>
+
+  <!-- Rewards -->
+  <rect x="520" y="132" width="160" height="72" rx="10" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="600" y="164" font-family="Menlo, Courier New, monospace" font-size="13" font-weight="700" fill="#15803D" text-anchor="middle">r₁ = 1.0</text>
+  <text x="600" y="185" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#16A34A" text-anchor="middle">Verifier passed</text>
+
+  <rect x="520" y="224" width="160" height="72" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.4"/>
+  <text x="600" y="256" font-family="Menlo, Courier New, monospace" font-size="13" font-weight="700" fill="#BE123C" text-anchor="middle">r₂ = 0.0</text>
+  <text x="600" y="277" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#E11D48" text-anchor="middle">Verifier failed</text>
+
+  <rect x="520" y="316" width="160" height="72" rx="10" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="600" y="348" font-family="Menlo, Courier New, monospace" font-size="13" font-weight="700" fill="#15803D" text-anchor="middle">r₃ = 1.0</text>
+  <text x="600" y="369" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#16A34A" text-anchor="middle">Verifier passed</text>
+
+  <rect x="520" y="408" width="160" height="72" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.4"/>
+  <text x="600" y="440" font-family="Menlo, Courier New, monospace" font-size="13" font-weight="700" fill="#BE123C" text-anchor="middle">r₄ = 0.0</text>
+  <text x="600" y="461" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#E11D48" text-anchor="middle">Verifier failed</text>
+
+  <!-- Group Relative Advantage -->
+  <rect x="730" y="138" width="430" height="332" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="752" y="156" width="196" height="22" rx="11" fill="#CCFBF1"/>
+  <text x="850" y="170.5" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">GROUP-RELATIVE ADVANTAGE</text>
+
+  <rect x="752" y="192" width="386" height="86" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.1"/>
+  <text x="945" y="218" font-family="Menlo, Courier New, monospace" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Aᵢ = (rᵢ - mean(r)) / (std(r) + ε)</text>
+  <text x="945" y="242" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#15803D" text-anchor="middle">Group mean = 0.5 → o₁, o₃ get +1.0</text>
+  <text x="945" y="262" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#BE123C" text-anchor="middle">o₂, o₄ get -1.0</text>
+
+  <rect x="752" y="292" width="386" height="72" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.1"/>
+  <text x="770" y="316" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F766E">Broadcast Aᵢ to every token in oᵢ</text>
+  <text x="770" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">Above-average outputs are reinforced;</text>
+  <text x="770" y="352" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">below-average outputs are suppressed.</text>
+
+  <rect x="752" y="378" width="386" height="72" rx="8" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.1"/>
+  <text x="770" y="402" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#15803D">No Critic Model (~50% less VRAM)</text>
+  <text x="770" y="422" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">KL penalty is added directly to the loss</text>
+  <text x="770" y="438" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">(keeps π_θ close to π_ref without per-token rewards)</text>
+
+  <!-- Arrows -->
+  <path d="M 200 280 L 225 280 L 225 168 L 247 168" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 200 295 L 225 295 L 225 260 L 247 260" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 200 305 L 225 305 L 225 352 L 247 352" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 200 320 L 225 320 L 225 444 L 247 444" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <line x1="470" y1="168" x2="517" y2="168" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="470" y1="260" x2="517" y2="260" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+  <line x1="470" y1="352" x2="517" y2="352" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="470" y1="444" x2="517" y2="444" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+
+  <path d="M 680 168 L 705 168 L 705 242 L 727 242" fill="none" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <path d="M 680 260 L 705 260 L 705 250 L 727 250" fill="none" stroke="#0D9488" stroke-width="1.8"/>
+  <path d="M 680 352 L 705 352 L 705 258 L 727 258" fill="none" stroke="#0D9488" stroke-width="1.8"/>
+  <path d="M 680 444 L 705 444 L 705 266 L 727 266" fill="none" stroke="#0D9488" stroke-width="1.8"/>
+
+  <text x="600" y="546" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F766E" text-anchor="middle">Ideal for math &amp; code: deterministic verifiers replace fuzzy Reward Models</text>
+</svg>
