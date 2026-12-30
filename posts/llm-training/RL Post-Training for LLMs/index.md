@@ -4,8 +4,8 @@ title: "RL Post-Training for LLMs (Part 1)"
 subtitle: "The Theory Behind Policy Gradients, PPO, DPO, GRPO, and AI Feedback"
 description: "Part 1 of the RL post-training series: the theory and intuition behind sampled trajectories, REINFORCE, TRPO, PPO, DPO, GRPO, process reward models, and RLAIF."
 date: 2026-12-27
-topic: rl-post-training
-topic_label: "RL Post-Training"
+topic: llm-training
+topic_label: "LLM Training"
 ---
 
 
