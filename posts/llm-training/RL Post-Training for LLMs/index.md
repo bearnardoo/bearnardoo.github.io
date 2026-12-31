@@ -489,7 +489,7 @@ By replacing the separate Critic model with group statistics, GRPO cuts ~50% of 
 Both PPO and GRPO typically rely on **Outcome Reward Models (ORMs)** or final-answer verifiers that only score the *end* of a trajectory. On multi-step reasoning, there are few problems with such scoring system:
 
 1. **unfair credit assignment**: a math error at step 2 ruins the final answer, so the ORM punishes all 10 steps—including the valid reasoning in step 1.
-2. **right answer, wrong logic (steps):** ff the model hallucinates in the middle but gets lucky at the end, the ORM rewards bad reasoning.
+2. **right answer, wrong logic (steps):** if the model hallucinates in the middle but gets lucky at the end, the ORM rewards bad reasoning.
 
 **Process Reward Models (PRMs)** fix this by scoring each logical step $z_1, z_2, \dots, z_K$ individually:
 
@@ -499,36 +499,69 @@ $$r_t = \text{PRM}(x, z_1, z_2, \dots, z_t) \in [0, 1]$$
 
 Training a PRM requires step-level target labels $y_t$, which are usually obtained in one of two ways:
 
-1. **Human annotation (e.g., PRM800K):** Labelers read reasoning chains line by line and mark each step as positive, negative, or neutral. This is accurate, but expensive to scale.
-2. **Automated Monte Carlo rollouts (e.g., Math-Shepherd):** From a partial prefix up to step $z_t$, sample $N$ random completions to the end and use the fraction that reach the right final answer as the target label $y_t$, then train the PRM with binary cross-entropy:
+1. **Human annotation (e.g., PRM800K):** labelers read reasoning chains line by line and mark each step as positive, negative, or neutral. This is accurate, but expensive to scale.
+2. **Automated Monte Carlo rollouts (e.g., Math-Shepherd):** from a partial prefix up to step $z_t$, sample $N$ random completions to the end and use the fraction that reach the right final answer as the target label $y_t$, then train the PRM with binary cross-entropy:
    $$\mathcal{L}_{\text{PRM}} = -\sum_{t=1}^{K} \big[ y_t \log r_t + (1 - y_t) \log(1 - r_t) \big]$$
 
-For a concrete example, suppose the prompt $x$ is *"A store has 20 apples. You buy 3 bags of 4 apples each. How many apples are left?"* (ground-truth answer: `8`), and the model generates two steps:
+Going through concrete example should make the automated way a bit more intuitive. Suppose the prompt $x$ is *"A store has 20 apples. You buy 3 bags of 4 apples each. How many apples are left?"* (ground-truth answer: `8`), and the model generates two steps:
 
 - **Step 1 ($z_1$):** `"First, 3 bags × 4 apples = 12 apples bought."` (valid)
 - **Step 2 ($z_2$):** `"Next, 20 + 12 = 32 apples left."` (mistake: added instead of subtracted)
 
-To label **Step 1**, we freeze the prefix `[x, z₁]` and sample $N = 4$ completions to the end: say 3 finish with `20 - 12 = 8` (correct) and 1 finishes with `20 + 12 = 32` (wrong), giving $y_1 = \frac{3}{4} = \mathbf{0.75}$. To label **Step 2**, we freeze `[x, z₁, z₂]` (which already says `32 apples left`) and sample $N = 4$ completions: all 4 finish with `32` (wrong), giving $y_2 = \frac{0}{4} = \mathbf{0.0}$. Without any human labeling a single line, the PRM gets clear step targets $(z_1 \to 0.75,\; z_2 \to 0.0)$.
+To automatically label each step without human annotation, we estimate the probability that a prefix leads to the correct final answer by running $N = 4$ rollout completions from it:
+
+- **Labeling Step 1 ($z_1$):** Freeze the prefix `[x, z₁]` and sample $N = 4$ completions to the end.
+
+  > *"A store has 20 apples. You buy 3 bags of 4 apples each. How many apples are left?<br>
+  > First, 3 bags × 4 apples = 12 apples bought."*
+
+  - 3 completions finish with `20 - 12 = 8` (correct)
+  - 1 completion finishes with `20 + 12 = 32` (wrong)
+  - **Target label:** $y_1 = \frac{3}{4} = \mathbf{0.75}$
+
+- **Labeling Step 2 ($z_2$):** Freeze the prefix `[x, z₁, z₂]`—which already commits to the mistake `32 apples left`—and sample $N = 4$ completions to the end.
+
+  > *"A store has 20 apples. You buy 3 bags of 4 apples each. How many apples are left?<br>
+  > First, 3 bags × 4 apples = 12 apples bought.<br>
+  > Next, 20 + 12 = 32 apples left."*
+
+  - All 4 completions finish with `32` (wrong)
+  - **Target label:** $y_2 = \frac{0}{4} = \mathbf{0.0}$
+
+Without a single human labeling a line, the PRM gets clear step-level training targets:
+
+$$(z_1 \to 0.75, \quad z_2 \to 0.0)$$
+
+This captures the intuition directly: $z_1$ is still recoverable (most continuations recover and reach `8`), whereas $z_2$ has locked in the error (no continuation recovers).
 
 Those dense step scores $r_t$ help in two places: during **RL training** (lowering variance in $\hat{A}_t$ and encouraging self-correction) and during **test-time search** (Best-of-$N$ scoring or MCTS/beam search pruning bad branches early).
 
 ## RLAIF: scaling feedback with AI judges
 
-Collecting human preference labels doesn't scale well to tens of thousands of edge cases or specialized domains like formal logic and systems engineering. **Reinforcement Learning from AI Feedback (RLAIF)** replaces or augments human labelers with an AI Judge—either via **Constitutional AI** (critique and revise against written principles, then RL against an AI preference model) or **iterative self-play**.
+Collecting human preference labels doesn't scale well to tens of thousands of edge cases or specialized domains like formal logic and systems engineering. **Reinforcement Learning from AI Feedback (RLAIF)** replaces or augments human labelers with an AI Judge, typically via:
 
-![RLAIF Pipeline and Judge Guardrails](images/04-rlaif-pipeline.png)
+- **constitutional AI:** critique and revise outputs against written principles, then run RL against an AI preference model.
+- **iterative self-play:** continuously pit the model against its own generations to produce updated preference data.
 
-The catch is that LLM judges have predictable failure modes, so RLAIF pipelines pair them with concrete guardrails:
+![How an AI Judge Labels Preference Data](images/04-rlaif-pipeline.png)
 
-1. **Position bias** (favoring slot A over slot B): Evaluate both $(A, B)$ and $(B, A)$, discarding flipped results as ties, and score token log-probabilities directly:
+LLM judges have predictable failure modes, so RLAIF pipelines need to pair them with concrete guardrails:
+
+1. **position bias** (favoring slot A over slot B): Evaluate both $(A, B)$ and $(B, A)$, discarding flipped results as ties, and score token log-probabilities directly:
    $$P(A \succ B) = \frac{\exp(\text{logit}_A)}{\exp(\text{logit}_A) + \exp(\text{logit}_B)}$$
-2. **Verbosity bias** (mistaking length for quality): Subtract an explicit length penalty from the judge reward and track win-rates on length-matched evaluation subsets:
+2. **verbosity bias** (mistaking length for quality): Subtract an explicit length penalty from the judge reward and track win-rates on length-matched evaluation subsets:
    $$r_{\text{adjusted}}(x, y) = r_{\text{judge}}(x, y) - \alpha \cdot \max(0, |y| - L_{\text{target}})$$
-3. **Reward hacking & self-preference:** Use cross-family judge ensembles, require Chain-of-Thought rationales before the final score, run deterministic pre-filters (JSON schemas, unit tests) before calling the judge, keep the KL penalty $-\beta \mathbb{D}_{\text{KL}}(\pi_\theta \parallel \pi_{\text{ref}})$, and calibrate periodically against a small human-labeled audit set.
+3. **reward hacking & self-preference**: as mentioned before LLMs are prone to reward hacking so we need some means to overcome that. Some know methods are:
+   - **use judges from different model families** so a model doesn't just reward its own style.
+   - **require reasoning before scoring** (Chain-of-Thought) so the judge explains its choice before picking a winner.
+   - **run hard checks first** (JSON schemas, unit tests) to catch broken outputs before the judge even sees them.
+   - **audit against humans periodically** using a small human-labeled subset to catch drift.
+   - **keep the KL penalty** so the policy can't drift too far from the reference model to chase high judge scores:
+     $$-\beta \mathbb{D}_{\text{KL}}(\pi_\theta \parallel \pi_{\text{ref}})$$
 
 ---
 
-That's the theoretical arc of RL post-training: from unstable **REINFORCE** updates, to **TRPO's** trust region, to **PPO's** clipped proxy, to **DPO's** offline closed form, to **GRPO's** critic-free rollouts, and finally **PRMs** and **RLAIF** for denser, scalable supervision.
+That's the theoretical part of the RL post-training: from unstable **REINFORCE** updates, to **TRPO's** trust region, to **PPO's** clipped proxy, to **DPO's** offline closed form, to **GRPO's** critic-free rollouts, and finally **PRMs** and **RLAIF** for denser, scalable supervision.
 
-In **Part 2**, we'll move from equations to practice—walking through real-world preference datasets, rollout generation, and how these pieces look in an actual training loop.
+In **Part 2**, we'll move from equations to some concrete examples through real-world preference datasets, rollout generation, and how these pieces look in an actual training loop.
 {: .key}

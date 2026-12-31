@@ -75,22 +75,28 @@
 .plant .icon { --cut: #0f1c12; color: var(--c); transition: color 0.3s; }
 .plant .hit { fill: transparent; }
 .plant text {
-  fill: #eceedd;
+  fill: #f7f8ef;
   font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   text-anchor: middle;
-  /* faint dark outline behind the letters, so names stay readable over leaves */
+  /* dark halo + soft shadow so labels stay crisp over bright green leaves */
   paint-order: stroke;
-  stroke: rgba(15, 28, 18, 0.55);
-  stroke-width: 3px;
+  stroke: #0b160e;
+  stroke-width: 5.5px;
   stroke-linejoin: round;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
   transition: fill 0.3s;
 }
-.plant .count { fill: #f0b968; font-size: 16px; }
+.plant .count {
+  fill: #ffd27a;
+  font-size: 16.5px;
+  font-weight: 600;
+  stroke-width: 4.5px;
+}
 
 .plant a:hover .icon, .plant a:focus-visible .icon { color: #d6f27c; }
-.plant a:hover .name, .plant a:focus-visible .name { fill: #d6f27c; }
+.plant a:hover .name, .plant a:focus-visible .name { fill: #e3fa94; }
 
 /* Wind turbine in the prediction & optimization icon */
 .rotor { animation: rotor 7s linear infinite; }
