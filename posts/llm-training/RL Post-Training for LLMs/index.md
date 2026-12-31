@@ -16,7 +16,7 @@ In **Part 1** of this series, we'll focus on the theory behind RL in LLMs: why e
 
 Back in college, I got really interested in reinforcement learning. I remember reading Sutton and Barto's book and being amazed at how intuitive the concepts were to grasp mentally and map to the real world (reinforcing good behavior, discouraging wrong behavior), yet how hard it was to follow the math behind those algorithms. In this post, I'll try to explain the meaning behind each equation so it feels more intuitive. Back then, I learned RL in the context of autonomous agents playing video games (as many people did, I'd guess). So before diving into any equations, it helps to look at the big picture of RL and how it translates into the LLM world (the language of next-token prediction), making these concepts much easier to follow.
 
-## The RL loop for LLMs at a glance
+## The RL loop for LLMs
 
 At a high level, every online RL post-training setup follows pretty much the same five-step loop:
 
@@ -74,8 +74,8 @@ $$\text{subject to } \mathbb{E}_{x \sim \mathcal{D}} \left[ D_{\text{KL}}\left(\
 
 It looks dense at first glance, so let's break down what every piece does and why it's there:
 
-- **$\mathbb{E}_{(x, y) \sim \pi_{\theta_{\text{old}}}}[\dots]$**: The average over prompts $x$ and completions $y$ sampled from the *old* policy. This is why we can reuse a batch of rollouts for multiple gradient steps instead of re-sampling after every single weight update.
-- **$\sum_{t=1}^{|y|}$**: Sums the objective across every token $t$ in the generated completion of length $|y|$.
+- **$$\mathbb{E}_{(x, y) \sim \pi_{\theta_{\text{old}}}}[\dots]$$**: The average over prompts $x$ and completions $y$ sampled from the *old* policy. This is why we can reuse a batch of rollouts for multiple gradient steps instead of re-sampling after every single weight update.
+- **$$\sum_{t=1}^{\lvert y \rvert}$$**: Sums the objective across every token $t$ in the generated completion of length $$\lvert y \rvert$$.
 - **$r_t(\theta) = \frac{\pi_\theta(y_t \mid x, y_{<t})}{\pi_{\theta_{\text{old}}}(y_t \mid x, y_{<t})}$ (Importance Sampling Ratio)**: Compares the probability the *current* model assigns to token $y_t$ against the probability the *old* model assigned when it sampled that token.
 - **$\hat{A}_t$ (Estimated Advantage)**: Measures how much better or worse token $y_t$ turned out compared to what was expected at that point in the response.
 - **$\text{subject to } D_{\text{KL}}(\dots) \le \delta$ (The Trust Region)**: The **Kullback-Leibler (KL) divergence** measures how far the new token probability distribution $\pi_\theta(\cdot \mid x, y_{<t})$ has shifted from the old one $\pi_{\theta_{\text{old}}}(\cdot \mid x, y_{<t})$ across the vocabulary $K$:
@@ -111,7 +111,7 @@ That single sequence-level $\hat{A}_i$ is then assigned to every token in comple
 
 ### How the ratio and advantage work together
 
-Inside the sum $\sum_t r_t(\theta) \hat{A}_t$, the importance ratio $r_t(\theta)$ and the advantage $\hat{A}_t$ work together to tell the optimizer which direction to move $\pi_\theta(y_t \mid x, y_{<t})$:
+Inside the sum $$\sum_t r_t(\theta) \hat{A}_t$$, the importance ratio $r_t(\theta)$ and the advantage $\hat{A}_t$ work together to tell the optimizer which direction to move $$\pi_\theta(y_t \mid x, y_{<t})$$:
 
 | Ratio $r_t(\theta)$ | Meaning | Effect with Advantage $\hat{A}_t$ |
 |---|---|---|
@@ -235,7 +235,7 @@ Plain `clip(...)` alone would flatline at *both* ends, so if a bad token ($\hat{
 
 #### Why does clipping kill the gradient?
 
-- **Inside the range (e.g., $r_t = 1.1$):** The objective uses $r_t(\theta)\hat{A}_t = \frac{\pi_\theta(\text{YES})}{0.6}(0.5)$. If nudging $\theta$ raises $P(\text{YES})$ from $0.66$ to $0.67$, $r_t$ rises from $1.10$ to $1.117$, and the objective rises from $0.550$ to $0.558$. Because the output moved, the slope is non-zero, so backpropagation updates $\theta$.
+- **Inside the range (e.g., $r_t = 1.1$):** The objective uses $$r_t(\theta)\hat{A}_t = \frac{\pi_\theta(\text{YES})}{0.6}(0.5)$$. If nudging $\theta$ raises $P(\text{YES})$ from $0.66$ to $0.67$, $r_t$ rises from $1.10$ to $1.117$, and the objective rises from $0.550$ to $0.558$. Because the output moved, the slope is non-zero, so backpropagation updates $\theta$.
 - **Past the cap (e.g., $r_t = 1.3$):** The `min` picks the clipped branch $1.2(0.5) = 0.60$. If nudging $\theta$ raises $P(\text{YES})$ from $0.78$ to $0.79$, $r_t$ goes from $1.30$ to $1.317$, but `clip(1.317, 0.8, 1.2)` is *still* $1.2$, so the objective stays stuck at $0.60$. Because the output didn't change at all ($\frac{d}{d\theta}[0.60] = 0$), the gradient is **zero** and the weights stop moving for that token.
 
 ### 2. The KL penalty against reward hacking
@@ -271,9 +271,9 @@ $$L_{\text{critic}}(\phi) = \hat{\mathbb{E}}_t \left[ \left( V_\phi(s_t) - V_t^{
 - **$V_\phi(s_t)$** is the Critic's *predicted* baseline at token $t$.
 - **$V_t^{\text{target}}$** is the *actual observed return* from token $t$ onward.
 
-In the simplest setup, $V_t^{\text{target}}$ would just be the raw sum of future rewards ($G_t = r_t + \gamma r_{t+1} + \dots$). In practice, PPO computes $V_t^{\text{target}} = \hat{A}_t + V_{\phi_{\text{old}}}(s_t)$ for two simple reasons:
+In the simplest setup, $V_t^{\text{target}}$ would just be the raw sum of future rewards ($G_t = r_t + \gamma r_{t+1} + \dots$). In practice, PPO computes $$V_t^{\text{target}} = \hat{A}_t + V_{\phi_{\text{old}}}(s_t)$$ for two simple reasons:
 
-1. **Less noise, same target as the Actor:** Because Advantage is $\hat{A}_t = \text{Return} - V_{\phi_{\text{old}}}(s_t)$, adding $V_{\phi_{\text{old}}}(s_t)$ back simply recovers the Return that GAE just computed for the Actor. Instead of using the raw, noisy sum of rewards across a 500-token sequence, both the Actor and the Critic agree on the same GAE-smoothed return.
+1. **Less noise, same target as the Actor:** Because Advantage is $$\hat{A}_t = \text{Return} - V_{\phi_{\text{old}}}(s_t)$$, adding $V_{\phi_{\text{old}}}(s_t)$ back simply recovers the Return that GAE just computed for the Actor. Instead of using the raw, noisy sum of rewards across a 500-token sequence, both the Actor and the Critic agree on the same GAE-smoothed return.
 2. **Frozen target ($V_{\phi_{\text{old}}}$):** Just like $\pi_{\theta_{\text{old}}}$, $V_{\phi_{\text{old}}}(s_t)$ is saved once during rollout collection. Using that frozen snapshot keeps $V_t^{\text{target}}$ fixed across the inner update steps so the Critic isn't chasing a moving target while $\phi$ updates.
 
 Minimizing $(V_\phi(s_t) - V_t^{\text{target}})^2$ pushes the Critic's baseline predictions closer to reality over training.
@@ -341,7 +341,7 @@ Using $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$, we measure how much better 
 
 **Step 2: Accumulate Advantage backwards with GAE**
 
-Using $\hat{A}_t = \delta_t + (\gamma\lambda)\hat{A}_{t+1} = \delta_t + 0.5\,\hat{A}_{t+1}$, each token's Advantage is **its own 1-step surprise $\delta_t$ plus half ($\gamma\lambda = 0.5$) of the future surprises it helped unlock**:
+Using $$\hat{A}_t = \delta_t + (\gamma\lambda)\hat{A}_{t+1} = \delta_t + 0.5\,\hat{A}_{t+1}$$, each token's Advantage is **its own 1-step surprise $\delta_t$ plus half ($\gamma\lambda = 0.5$) of the future surprises it helped unlock**:
 
 - **Token 3:** $\hat{A}_3 = \delta_3 = \mathbf{0.2}$ (nothing comes after token 3)
 - **Token 2:** $\hat{A}_2 = 0.3 + 0.5(0.2) = \mathbf{0.4}$ (its own $+0.3$ surprise, plus $0.5 \times 0.2$ from token 3)
@@ -375,7 +375,7 @@ Intuitively, this says the best policy simply starts from the SFT probabilities 
 
 ### 3. Flip the equation to isolate the reward $r(x, y)$
 
-Instead of solving for $\pi^*$, rearrange the equation to express $r(x, y)$ in terms of $\pi^*$ and $\pi_{\text{ref}}$:
+Instead of solving for $$\pi^*$$, rearrange the equation to express $r(x, y)$ in terms of $$\pi^*$$ and $\pi_{\text{ref}}$:
 
 $$\begin{align}
 \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} \, Z(x) &= \exp\left( \frac{1}{\beta} r(x, y) \right) \tag{1} \\
@@ -417,11 +417,11 @@ $$\mathcal{L}_{\text{DPO}}(\theta; \pi_{\text{ref}}) = -\mathbb{E}_{(x, y_w, y_l
 
 ### 6. How the gradient updates the weights
 
-It is not mandatory, but I always liked to track how to derive the gradient from the loss function to get a better understanding of the full update rule. Substituting $u_\theta = \hat{r}_\theta(x, y_w) - \hat{r}_\theta(x, y_l)$, the loss for a single pair is $-\log \sigma(u_\theta)$. We can differentiate it in four steps:
+It is not mandatory, but I always liked to track how to derive the gradient from the loss function to get a better understanding of the full update rule. Substituting $$u_\theta = \hat{r}_\theta(x, y_w) - \hat{r}_\theta(x, y_l)$$, the loss for a single pair is $-\log \sigma(u_\theta)$. We can differentiate it in four steps:
 
 1. **Chain rule on $\log \sigma(u_\theta)$:** The derivative of $\log f(x)$ is $\frac{f'(x)}{f(x)}$, and the sigmoid derivative is $\sigma'(u) = \sigma(u)\big(1 - \sigma(u)\big)$:
    $$\begin{align}\nabla_\theta \big[-\log \sigma(u_\theta)\big] &= -\frac{\sigma'(u_\theta)}{\sigma(u_\theta)} \, \nabla_\theta u_\theta \tag{1} \\ &= -\frac{\sigma(u_\theta)\big(1 - \sigma(u_\theta)\big)}{\sigma(u_\theta)} \, \nabla_\theta u_\theta \tag{2} \\ &= -\big(1 - \sigma(u_\theta)\big) \, \nabla_\theta u_\theta \tag{3}\end{align}$$
-2. **Flip the sigmoid:** Using the identity $1 - \sigma(u) = \sigma(-u)$ (since $-u_\theta = \hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w)$):
+2. **Flip the sigmoid:** Using the identity $1 - \sigma(u) = \sigma(-u)$ (since $$-u_\theta = \hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w)$$):
    $$1 - \sigma(u_\theta) = \sigma(-u_\theta) = \sigma\big(\hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w)\big)$$
 3. **Differentiate $u_\theta$:** Expand the log-ratios inside $u_\theta$:
    $$u_\theta = \beta \big(\log \pi_\theta(y_w \mid x) - \log \pi_{\text{ref}}(y_w \mid x)\big) - \beta \big(\log \pi_\theta(y_l \mid x) - \log \pi_{\text{ref}}(y_l \mid x)\big)$$
@@ -430,14 +430,14 @@ It is not mandatory, but I always liked to track how to derive the gradient from
 4. **Combine them** and take the expectation over the dataset $\mathcal{D}$:
    $$\nabla_\theta \mathcal{L}_{\text{DPO}}(\theta) = -\beta \, \mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}} \left[ \underbrace{\sigma\left(\hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w)\right)}_{\text{Weight factor } \hat{w}} \left( \nabla_\theta \log \pi_\theta(y_w \mid x) - \nabla_\theta \log \pi_\theta(y_l \mid x) \right) \right]$$
 
-To see why this pushes $y_w$ up and $y_l$ down, we need to plug $\nabla_\theta \mathcal{L}_{\text{DPO}}$ into a gradient descent step $\theta_{\text{new}} = \theta_{\text{old}} - \alpha \nabla_\theta \mathcal{L}_{\text{DPO}}(\theta)$. The minus sign from gradient descent and the $-\beta$ in front of the gradient cancel out:
+To see why this pushes $y_w$ up and $y_l$ down, we need to plug $$\nabla_\theta \mathcal{L}_{\text{DPO}}$$ into a gradient descent step $$\theta_{\text{new}} = \theta_{\text{old}} - \alpha \nabla_\theta \mathcal{L}_{\text{DPO}}(\theta)$$. The minus sign from gradient descent and the $-\beta$ in front of the gradient cancel out:
 
 $$\theta_{\text{new}} = \theta_{\text{old}} + \alpha \beta \, \mathbb{E} \left[ \hat{w} \left( \underbrace{+\nabla_\theta \log \pi_\theta(y_w \mid x)}_{\text{moves WITH } y_w \text{ (up)}} \; \underbrace{- \; \nabla_\theta \log \pi_\theta(y_l \mid x)}_{\text{moves AGAINST } y_l \text{ (down)}} \right) \right]$$
 
 Each piece has a clear role:
 
 - gradient descent adds $\nabla_\theta \log \pi_\theta(y_w \mid x)$ (increasing the winning response's log-probability) and subtracts $\nabla_\theta \log \pi_\theta(y_l \mid x)$ (decreasing the losing response's log-probability).
-- $\hat{w} = \sigma\left(\hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w)\right)$ scales the update by how wrong the model currently is. If the model already prefers $y_w$ over $y_l$ by e.g. $+5$, then $\hat{w} = \sigma(-5) \approx 0.007$ and the model barely updates. If it wrongly prefers $y_l$ over $y_w$ by $+5$, then $\hat{w} = \sigma(+5) \approx 0.993$ and the gradient hits at full strength.
+- $$\hat{w} = \sigma\left(\hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w)\right)$$ scales the update by how wrong the model currently is. If the model already prefers $y_w$ over $y_l$ by e.g. $+5$, then $\hat{w} = \sigma(-5) \approx 0.007$ and the model barely updates. If it wrongly prefers $y_l$ over $y_w$ by $+5$, then $\hat{w} = \sigma(+5) \approx 0.993$ and the gradient hits at full strength.
 
 | Property | Standard RLHF (PPO) | Direct Preference Optimization (DPO) |
 |---|---|---|
