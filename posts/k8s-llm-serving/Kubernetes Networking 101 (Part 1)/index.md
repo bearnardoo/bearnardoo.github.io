@@ -342,10 +342,10 @@ A Pod sends its DNS request to the local cache. If the answer is already cached,
 
 This reduces DNS traffic going through the central Service and can help with latency and resilience during periods of high query volume.
 
-## The way I think about Kubernetes networking now
+## Wrapping up
 
-The confusing part of Kubernetes networking is that several abstractions sit on top of each other. A Pod IP belongs to a network namespace. The CNI connects that namespace to the node and provides the Pod network. Routes or tunnels get traffic between nodes. A Service IP is different. It's a virtual address implemented through forwarding rules, with backend information maintained through Kubernetes resources and controllers. DNS adds another layer by letting applications use names instead of addresses.
+Looking back, we covered a lot of ground here, from how a single Pod gets its own network namespace and connects to the node, to how packets cross between nodes, how Services turn shifting Pod IPs into a stable virtual address, and how DNS ties it all together with names.
 
-When something breaks, I try to work through those layers separately. Can the Pod reach its local gateway? Does the node have a route to the destination Pod CIDR? Is the Service's EndpointSlice populated? Are the forwarding rules correct? Does DNS return the address you expect?
+My hope is that having this foundation makes the rest of Kubernetes networking, and everything we'll build on top of it when running and scaling LLM serving on Kubernetes, feel a lot less like a black box and much easier to follow.
 
-In Part 2, I'll cover Ingress and Gateway API, and how they fit on top of the networking we've just looked at.
+In Part 2, I'll cover Ingress and how it fits on top of the networking we've just looked at.
